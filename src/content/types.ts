@@ -94,10 +94,14 @@ export interface Content {
     label: string;
     play: string;
     pause: string;
-    mute: string;
-    unmute: string;
     volume: string;
     credit: string;
+    switchLabel: string;
+    on: string;
+    off: string;
+    waiting: string;
+    error: string;
+    errorMessage: string;
   };
   contact: {
     intro: string;

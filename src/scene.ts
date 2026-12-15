@@ -23,6 +23,7 @@ const crops: Record<ObjectId, Rect> = {
   lamp: [570, 265, 200, 200],
   figure: [945, 70, 130, 130],
   mug: [1095, 400, 120, 120],
+  headphones: [1213, 395, 110, 110],
 };
 
 /** Dónde prefiere ir la etiqueta de cada objeto; si no cabe, Room la recoloca dentro de la escena. */
@@ -35,6 +36,7 @@ export const labelSide: Record<ObjectId, 'top' | 'bottom' | 'center'> = {
   lamp: 'top',
   figure: 'top',
   mug: 'bottom',
+  headphones: 'bottom',
 };
 
 export const objects = Object.fromEntries(

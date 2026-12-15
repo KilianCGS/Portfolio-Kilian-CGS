@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
+import { useMusic } from '../music';
+import { SoundBadge } from './SoundBadge';
 import { navigate } from '../router';
 import { image, labelSide, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
@@ -105,6 +107,7 @@ function placeLabels(viewport: HTMLElement) {
 
 export function Room() {
   const content = useContent();
+  const { status, toggleSound } = useMusic();
   const viewport = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -235,6 +238,21 @@ export function Room() {
           <Crop id="mug" />
           <Glow id="mug" />
           <span className="label">{extras.mug}</span>
+        </button>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={status === 'on'}
+          className="hotspot hotspot-headphones"
+          data-music-control
+          style={place(objects.headphones.area)}
+          aria-label={content.music.switchLabel}
+          onClick={toggleSound}
+        >
+          <Crop id="headphones" />
+          <Glow id="headphones" />
+          <SoundBadge />
         </button>
       </section>
       <p className="toast" role="status">
