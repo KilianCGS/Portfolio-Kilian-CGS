@@ -44,8 +44,12 @@ export const objects = Object.fromEntries(
 ) as Record<ObjectId, { area: Rect; glow: Rect; crop: Rect }>;
 
 /** Animaciones por fotogramas generadas con scripts/sprites.py. */
-export const sprites: { id: 'lamp' | 'moon' | 'steam'; area: Rect; frames: number; seconds: number }[] = [
+export const sprites: { id: 'lamp' | 'moon' | 'steam' | 'starsA' | 'starsB' | 'starsC'; area: Rect; frames: number; seconds: number }[] = [
   { id: 'lamp', area: [640, 300, 111, 132], frames: 6, seconds: 2.4 },
   { id: 'moon', area: [252, 135, 96, 120], frames: 6, seconds: 4.8 },
   { id: 'steam', area: [1112, 386, 54, 69], frames: 10, seconds: 2.5 },
+  // Estrellas de la ventana: tres grupos con ritmos distintos (6 s, 4,5 s y 9 s).
+  { id: 'starsA', area: [258, 142, 184, 100], frames: 12, seconds: 6 },
+  { id: 'starsB', area: [258, 142, 184, 100], frames: 9, seconds: 4.5 },
+  { id: 'starsC', area: [258, 142, 184, 100], frames: 15, seconds: 9 },
 ];
