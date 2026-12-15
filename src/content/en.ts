@@ -149,7 +149,7 @@ export const en: Content = {
       {
         title: 'Teaching Assistant',
         place: '4Geeks Academy Spain',
-        period: 'Since April 2026 · current',
+        period: 'Since March 2026 · current',
         points: [
           'Technical mentoring, code reviews and debugging student projects.',
           'Support with React, JavaScript, TypeScript, Python, REST APIs and databases.',

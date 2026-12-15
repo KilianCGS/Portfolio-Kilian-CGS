@@ -149,7 +149,7 @@ export const es: Content = {
       {
         title: 'Teaching Assistant',
         place: '4Geeks Academy España',
-        period: 'Desde abril de 2026 · actualidad',
+        period: 'Desde marzo de 2026 · actualidad',
         points: [
           'Mentoría técnica, revisión de código y resolución de errores en proyectos de estudiantes.',
           'Apoyo en React, JavaScript, TypeScript, Python, APIs REST y bases de datos.',
