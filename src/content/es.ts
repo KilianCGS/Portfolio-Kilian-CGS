@@ -28,8 +28,8 @@ export const es: Content = {
   extras: {
     mug: 'Taza',
     mugReaction: 'El café sigue caliente.',
-    figure: 'Figurita',
-    figureReaction: 'El médico de la peste te saluda.',
+    figure: 'Unusual Plague',
+    figureHint: 'Figurita del médico de la peste, abre el proyecto',
     lamp: 'Luz',
   },
   projects: [

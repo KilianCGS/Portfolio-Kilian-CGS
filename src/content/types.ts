@@ -32,7 +32,7 @@ export interface Content {
     links: string;
     notFound: string;
   };
-  extras: { mug: string; mugReaction: string; figure: string; figureReaction: string; lamp: string };
+  extras: { mug: string; mugReaction: string; figure: string; figureHint: string; lamp: string };
   projects: Project[];
   timeline: { title: string; text: string }[];
   timelineNote: string;
