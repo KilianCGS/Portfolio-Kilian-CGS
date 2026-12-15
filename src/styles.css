@@ -33,10 +33,15 @@ a { color: var(--amber); }
 .topbar a { display: flex; align-items: center; min-width: 44px; justify-content: center; min-height: 44px; padding: 0 12px; font-family: var(--pixel); color: var(--cream); text-decoration: none; border: 2px solid transparent; }
 .topbar a:hover, .topbar a[aria-current] { border-color: var(--amber); color: var(--amber); }
 
-/* Escena: la imagen cubre todo el hueco sin deformarse. El recorte se centra en la
-   franja de los objetos; solo en pantallas extremadamente anchas quedan márgenes. */
-.viewport { position: relative; flex: 1; min-height: 0; overflow: clip; container-type: size; }
-.stage { --stage-w: min(max(100cqw, calc(100cqh * 1672 / 941)), 250cqh); --stage-h: calc(var(--stage-w) * 941 / 1672); position: absolute; width: var(--stage-w); height: var(--stage-h); left: calc((100cqw - var(--stage-w)) * 0.5); top: clamp(calc(100cqh - var(--stage-h)), calc(50cqh - var(--stage-h) * 0.45), 0px); }
+/* Escena: la ilustración se ve ENTERA, sin recortes ni deformaciones, ajustada al hueco bajo la barra superior.
+   Si el hueco es más ancho o más alto que la ilustración, los márgenes prolongan sus bordes y se funden con el fondo. */
+.viewport { position: relative; flex: 1; min-height: 0; overflow: clip; container-type: size; background: #0b0810; }
+.stage { --stage-w: min(100cqw, calc(100cqh * 1672 / 941)); --stage-h: calc(var(--stage-w) * 941 / 1672); position: absolute; width: var(--stage-w); height: var(--stage-h); left: calc((100cqw - var(--stage-w)) / 2); top: calc((100cqh - var(--stage-h)) / 2); }
+.scene::before, .scene::after, .stage::before, .stage::after { content: ''; position: absolute; pointer-events: none; }
+.scene::before { right: 100%; top: 0; bottom: 0; width: 100cqw; background: linear-gradient(to left, transparent 0, #0b0810 340px), url(/images/ambient/edge-left.png) right top / 100% 100% no-repeat; }
+.scene::after { left: 100%; top: 0; bottom: 0; width: 100cqw; background: linear-gradient(to right, transparent 0, #0b0810 340px), url(/images/ambient/edge-right.png) left top / 100% 100% no-repeat; }
+.stage::before { bottom: 100%; left: 0; right: 0; height: 100cqh; background: linear-gradient(to top, transparent 0, #0b0810 150px), url(/images/ambient/edge-top.png) left bottom / 100% 100% no-repeat; }
+.stage::after { top: 100%; left: 0; right: 0; height: 100cqh; background: linear-gradient(to bottom, transparent 0, #0b0810 150px), url(/images/ambient/edge-bottom.png) left top / 100% 100% no-repeat; }
 .scene { position: absolute; inset: 0; }
 .room-image { display: block; width: 100%; height: 100%; }
 /* Solo composición móvil */
@@ -135,7 +140,7 @@ a { color: var(--amber); }
   .stage { --gutter: max(12px, calc((100cqw - 640px) / 2)); position: static; width: 100%; height: auto; margin: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .scene { position: relative; inset: auto; grid-column: 1 / -1; margin: 0 calc(-1 * var(--gutter)) 6px; aspect-ratio: 1672 / 941; overflow: hidden; background: var(--ink); border-bottom: 3px solid var(--wood); box-shadow: 0 5px 0 #000; }
   .scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 26px rgb(0 0 0 / 0.55); }
-  .screen, .glow { display: none; }
+  .screen, .glow, .scene::before, .scene::after, .stage::before, .stage::after { display: none; }
 
   /* Seis tarjetas iguales: mismo recorte 4:3, mismo marco y la misma franja con el nombre centrado */
   .hotspot { position: relative; left: auto; top: auto; width: auto; height: auto; min-width: 0; min-height: 0; grid-column: span 3; display: flex; flex-direction: column; align-self: start; overflow: hidden; border: 3px solid var(--wood); border-radius: 6px; background: var(--ink); box-shadow: 0 4px 0 #000; -webkit-tap-highlight-color: transparent; transition: transform 0.08s, box-shadow 0.08s, border-color 0.08s; }
