@@ -294,4 +294,4 @@ a { color: var(--amber); }
 
 /* Imagen corporativa en el monitor izquierdo: ya viene deformada en perspectiva */
 .monitor-portrait { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
-.about-portrait { float: right; width: 104px; height: auto; margin: 0 0 8px 16px; image-rendering: pixelated; }
+.about-portrait { float: right; width: 104px; height: auto; margin: 0 0 8px 16px; }
