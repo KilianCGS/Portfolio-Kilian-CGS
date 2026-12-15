@@ -148,30 +148,36 @@ export const es: Content = {
       {
         title: 'Teaching Assistant',
         place: '4Geeks Academy España',
-        period: 'Desde 03/2026 · actualidad',
+        period: 'Desde abril de 2026 · actualidad',
         points: [
-          'Asistencia docente en programación y desarrollo full stack, con soporte técnico y mentoría personalizada a estudiantes en proyectos reales.',
-          'Guía en la resolución de errores, la lógica de programación y la arquitectura cliente-servidor.',
-          'Apoyo con APIs REST, gestión de estado y bases de datos, fomentando la autonomía y el pensamiento analítico.',
+          'Mentoría técnica, revisión de código y resolución de errores en proyectos de estudiantes.',
+          'Apoyo en React, JavaScript, TypeScript, Python, APIs REST y bases de datos.',
+          'Acompañamiento en desarrollo asistido por IA, prompting, agentes e integraciones MCP.',
+          'Explicación de conceptos técnicos y buenas prácticas para fomentar la autonomía.',
         ],
       },
     ],
     education: [
-      { title: 'Fullstack Developer', place: '4Geeks Academy España', period: '2025 – 2026' },
+      { title: 'Full Stack Developer', place: '4Geeks Academy España', period: '2025 – 2026' },
       { title: 'Meta Full Stack Developer Certificate', place: 'Meta / Coursera', period: 'En curso' },
     ],
+    languagesTitle: 'Idiomas',
+    languages: [
+      { name: 'Español', level: 'Nativo' },
+      { name: 'Inglés', level: 'C1' },
+    ],
     tools: [
-      { group: 'Front-end', items: ['HTML', 'CSS', 'React', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Next.js'] },
-      { group: 'Back-end', items: ['Python', 'Flask', 'APIs REST', 'Node.js', 'Express'] },
-      { group: 'Datos', items: ['SQL', 'MySQL', 'SQLAlchemy', 'SQLite', 'Prisma'] },
-      { group: 'Control de versiones', items: ['Git', 'GitHub'] },
+      { group: 'Front-end', items: ['HTML', 'CSS', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+      { group: 'Back-end y datos', items: ['Python', 'Flask', 'Node.js', 'Express', 'APIs REST', 'SQL', 'SQLAlchemy', 'SQLite', 'Prisma'] },
+      { group: 'Herramientas e IA', items: ['Git', 'GitHub', 'Agentes de IA', 'MCP', 'Desarrollo asistido por IA'] },
     ],
   },
   about: {
     paragraphs: [
       'Soy Kilian, desarrollador frontend en Gran Canaria. Lo que más me gusta es el punto donde la programación se encuentra con la creatividad: interfaces que se pueden explorar, jugar y recordar.',
       'Cuando algo no funciona, mantengo la calma, pienso con claridad y sigo hasta encontrar la causa. Aprendo construyendo, y esa costumbre me ha llevado a proyectos propios como Unusual Plague.',
-      'Como Teaching Assistant en 4Geeks Academy acompaño a otras personas mientras aprenden a programar. Explicar me obliga a entender mejor lo que hago.',
+      'Como Teaching Assistant en 4Geeks Academy hago mentoría técnica, reviso código y acompaño a estudiantes en proyectos reales, también con desarrollo asistido por IA. Explicar me obliga a entender mejor lo que hago.',
+      'Busco incorporarme a un equipo donde aprender de profesionales con experiencia, compartir lo que sé y contribuir a proyectos reales.',
     ],
     qualitiesTitle: 'Cómo trabajo',
     qualities: [

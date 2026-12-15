@@ -31,6 +31,15 @@ export function Timeline() {
       <Entries entries={timeline.experience} />
       <h3>{timeline.educationTitle}</h3>
       <Entries entries={timeline.education} />
+      <h3>{timeline.languagesTitle}</h3>
+      <ul className="languages">
+        {timeline.languages.map(({ name, level }) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <span>{level}</span>
+          </li>
+        ))}
+      </ul>
       <h3>{timeline.toolsTitle}</h3>
       <dl className="tools">
         {timeline.tools.map(({ group, items }) => (

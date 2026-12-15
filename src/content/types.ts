@@ -60,6 +60,8 @@ export interface Content {
     toolsTitle: string;
     experience: TimelineEntry[];
     education: TimelineEntry[];
+    languagesTitle: string;
+    languages: { name: string; level: string }[];
     tools: { group: string; items: string[] }[];
   };
   about: {
