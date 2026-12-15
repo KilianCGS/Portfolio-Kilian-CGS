@@ -45,8 +45,8 @@ const MusicContext = createContext<MusicValue | null>(null);
 
 /**
  * El elemento de audio vive aquí, en la raíz: abrir paneles o cambiar de idioma no lo reinicia.
- * Al entrar se intenta reproducir; si el navegador lo bloquea, arranca con la primera interacción del visitante
- * y nunca si este había elegido silencio o pausa.
+ * Al entrar se intenta reproducir; si el navegador lo bloquea, se reintenta con cada gesto del visitante hasta que
+ * arranca, y nunca si este había elegido silencio o pausa.
  */
 export function MusicProvider({ children }: { children: ReactNode }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -93,18 +93,31 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const silent = () => preferenceRef.current.muted || preferenceRef.current.paused;
     if (silent()) return;
+    // Los navegadores móviles solo dan por válido el final del gesto (toque completo), no su inicio: se escuchan
+    // pointerup, touchend, click y teclas, y los oyentes solo se retiran cuando la reproducción ha arrancado.
+    const gestures = ['pointerup', 'touchend', 'click', 'keydown'] as const;
     let finished = false;
-    const stop = () => {
-      window.removeEventListener('pointerdown', onFirstInteraction, true);
-      window.removeEventListener('keydown', onFirstInteraction, true);
-    };
-    function onFirstInteraction(event: Event) {
-      if (finished) return;
+    let trying = false;
+    const stop = () => gestures.forEach((name) => window.removeEventListener(name, onGesture, true));
+    async function onGesture(event: Event) {
+      if (finished || trying) return;
       // Los controles de música gestionan su propia acción.
       if ((event.target as Element | null)?.closest?.('[data-music-control]')) return;
-      finished = true;
-      stop();
-      if (!silent()) void start();
+      // Las teclas modificadoras o Escape solas no activan el audio.
+      if (event instanceof KeyboardEvent && ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(event.key)) return;
+      if (silent()) {
+        finished = true;
+        stop();
+        return;
+      }
+      trying = true;
+      const started = await start();
+      trying = false;
+      if (started) {
+        finished = true;
+        stop();
+      }
+      // Si se bloquea, los oyentes siguen activos: el siguiente evento del mismo gesto (p. ej. click tras pointerup) reintenta.
     }
     void start().then((started) => {
       if (started) {
@@ -112,8 +125,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         stop();
       }
     });
-    window.addEventListener('pointerdown', onFirstInteraction, true);
-    window.addEventListener('keydown', onFirstInteraction, true);
+    gestures.forEach((name) => window.addEventListener(name, onGesture, true));
     return stop;
   }, [start]);
 
