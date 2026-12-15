@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { content } from '../content';
 import type { Section } from '../content/types';
 import { navigate } from '../router';
-import { image, objects, screen, type ObjectId, type Rect } from '../scene';
+import { image, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
 const links: { section: Section; id: ObjectId }[] = [
   { section: 'proyectos', id: 'computer' },
@@ -75,8 +75,18 @@ export function Room() {
         <img className="screen" src={screen.src} style={place(screen.area)} alt="" />
         <div className="effects" aria-hidden="true">
           <span className="darkness" />
-          <span className="lamp-glow" />
-          <span className="moon-glow" />
+          {sprites.map(({ id, area, frames, seconds }) => (
+            <span
+              key={id}
+              className={`sprite sprite-${id}`}
+              style={{
+                ...place(area),
+                backgroundImage: `url(/images/sprites/${id}.png)`,
+                backgroundSize: `${frames * 100}% 100%`,
+                animation: `frames ${seconds}s steps(${frames}, jump-none) infinite`,
+              }}
+            />
+          ))}
         </div>
 
         {links.map(({ section, id }) => (

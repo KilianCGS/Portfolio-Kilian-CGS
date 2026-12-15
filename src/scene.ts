@@ -25,3 +25,10 @@ const crops: Record<ObjectId, Rect> = {
 export const objects = Object.fromEntries(
   (Object.keys(shapes) as ObjectId[]).map((id) => [id, { area: shapes[id].box as Rect, glow: shapes[id].glow as Rect, crop: crops[id] }]),
 ) as Record<ObjectId, { area: Rect; glow: Rect; crop: Rect }>;
+
+/** Animaciones por fotogramas generadas con scripts/sprites.py. */
+export const sprites: { id: 'lamp' | 'moon' | 'steam'; area: Rect; frames: number; seconds: number }[] = [
+  { id: 'lamp', area: [624, 396, 141, 111], frames: 6, seconds: 2.4 },
+  { id: 'moon', area: [150, 198, 84, 120], frames: 6, seconds: 4.8 },
+  { id: 'steam', area: [1095, 447, 54, 63], frames: 10, seconds: 2.5 },
+];
