@@ -7,7 +7,7 @@ export interface Project {
   stack: string[];
   facts: string[];
   technical: string[];
-  role: { text: string; pending: boolean };
+  role: { text: string; items?: string[]; pending: boolean };
   links: { label: string; url: string }[];
   linksNote?: string;
 }

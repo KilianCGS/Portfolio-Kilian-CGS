@@ -92,7 +92,17 @@ export const es: Content = {
         'Backend en Flask con autenticación JWT.',
         'Generación de contenido con un modelo Mistral vía Hugging Face, con una alternativa fija si falla.',
       ],
-      role: { text: 'Pendiente de confirmación.', pending: true },
+      role: {
+        text: 'En el proyecto de equipo, contribuí a:',
+        items: [
+          'El minijuego de unir cartas y el reloj de arena de la Biblioteca.',
+          'El inicio de sesión conectado al backend y la pantalla de selección de stack.',
+          'El minijuego de runas, con contenido generado mediante Mistral, y la pantalla compartida de Game Over.',
+          'El crucigrama y la zona de Alquimia, con mejoras y sonidos posteriores.',
+          'Un editor de HTML y CSS con validación.',
+        ],
+        pending: false,
+      },
       links: [],
       linksNote: 'Es código de equipo: el enlace queda pendiente de revisar.',
     },

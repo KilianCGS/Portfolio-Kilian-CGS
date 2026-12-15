@@ -56,6 +56,13 @@ export function ProjectDetail({ project }: { project: Project }) {
       <h3>{ui.role}</h3>
       {project.role.pending && <p className="badge">{ui.pending}</p>}
       <p>{project.role.text}</p>
+      {project.role.items && (
+        <ul>
+          {project.role.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
 
       <h3>{ui.facts}</h3>
       <ul>
