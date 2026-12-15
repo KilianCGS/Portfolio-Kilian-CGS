@@ -16,7 +16,7 @@ export function useSoundCaption() {
 }
 
 /** Icono pequeño de sonido activado o silenciado, centrado sobre los auriculares. */
-export function SoundBadge({ className, style }: { className: string; style: CSSProperties }) {
+export function SoundBadge({ className, style }: { className: string; style?: CSSProperties }) {
   const { status } = useMusic();
   return (
     <span className={`sound-badge ${className} is-${status}`} style={style} aria-hidden="true">

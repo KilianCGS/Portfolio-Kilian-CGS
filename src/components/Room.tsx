@@ -2,9 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
 import { useMusic } from '../music';
+import { Icon, MusicPlayer } from './MusicPlayer';
 import { SoundBadge, useSoundCaption } from './SoundBadge';
 import { navigate } from '../router';
 import { image, labelSide, monitorPortrait, objects, screen, soundBadgeCenter, sprites, type ObjectId, type Rect } from '../scene';
+
+type Rects = [number, number, number, number][];
+// Iconos de píxeles de los tres botones pequeños de la composición móvil.
+const lampIcon: Rects = [[3, 1, 4, 1], [2, 2, 6, 2], [4, 4, 2, 1], [4, 5, 2, 3], [2, 8, 6, 1]];
+const mugIcon: Rects = [[3, 0, 1, 2], [5, 0, 1, 2], [2, 3, 5, 5], [7, 4, 1, 1], [8, 4, 1, 3], [7, 6, 1, 1]];
 
 const links: { section: Section; id: ObjectId }[] = [
   { section: 'proyectos', id: 'monitorLeft' },
@@ -110,11 +116,9 @@ export function Room() {
   const content = useContent();
   const { status, toggleSound, needsGesture } = useMusic();
   const soundCaption = useSoundCaption();
-  // Posición del icono: sobre la zona pulsable en escritorio y sobre el recorte en la tarjeta móvil.
+  // Posición del icono de sonido sobre la zona pulsable de los auriculares (escritorio).
   const [hx, hy, hw, hh] = objects.headphones.area;
-  const [cx, cy, cw, ch] = objects.headphones.crop;
   const badgeOnRoom = { left: percent(soundBadgeCenter[0] - hx, hw), top: percent(soundBadgeCenter[1] - hy, hh) };
-  const badgeOnCard = { left: percent(soundBadgeCenter[0] - cx, cw), top: percent(soundBadgeCenter[1] - cy, ch) };
   const viewport = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -165,23 +169,25 @@ export function Room() {
         {content.name} — {content.title}
       </h1>
       <section className={`stage${lightOn ? '' : ' lights-off'}`} aria-label={content.ui.room}>
-        <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />
-        <img className="screen" src={screen.src} style={{ ...place(screen.area), transform: `matrix(1, ${screen.skew[0]}, ${screen.skew[1]}, 1, 0, 0)` }} alt="" />
-        <img className="monitor-portrait" src={monitorPortrait.src} style={place(monitorPortrait.area)} alt="" />
-        <div className="effects" aria-hidden="true">
-          <span className="darkness" />
-          {sprites.map(({ id, area, frames, seconds }) => (
-            <span
-              key={id}
-              className={`sprite sprite-${id}`}
-              style={{
-                ...place(area),
-                backgroundImage: `url(/images/sprites/${id}.png)`,
-                backgroundSize: `${frames * 100}% 100%`,
-                animation: `frames ${seconds}s steps(${frames}, jump-none) infinite`,
-              }}
-            />
-          ))}
+        <div className="scene">
+          <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />
+          <img className="screen" src={screen.src} style={{ ...place(screen.area), transform: `matrix(1, ${screen.skew[0]}, ${screen.skew[1]}, 1, 0, 0)` }} alt="" />
+          <img className="monitor-portrait" src={monitorPortrait.src} style={place(monitorPortrait.area)} alt="" />
+          <div className="effects" aria-hidden="true">
+            <span className="darkness" />
+            {sprites.map(({ id, area, frames, seconds }) => (
+              <span
+                key={id}
+                className={`sprite sprite-${id}`}
+                style={{
+                  ...place(area),
+                  backgroundImage: `url(/images/sprites/${id}.png)`,
+                  backgroundSize: `${frames * 100}% 100%`,
+                  animation: `frames ${seconds}s steps(${frames}, jump-none) infinite`,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
         {linkButton(links[0])}
@@ -222,6 +228,11 @@ export function Room() {
           </span>
         </button>
 
+        <div className="play-heading">
+          <h2>{content.play.title}</h2>
+          <p>{content.play.subtitle}</p>
+        </div>
+
         <button
           type="button"
           className="hotspot extra hotspot-lamp"
@@ -230,9 +241,12 @@ export function Room() {
           aria-pressed={lightOn}
           onClick={() => setLightOn(!lightOn)}
         >
-          <Crop id="lamp" />
           <Glow id="lamp" />
           <span className="label">{extras.lamp}</span>
+          <span className="chip-icon" aria-hidden="true">
+            <Icon rects={lampIcon} size={24} />
+          </span>
+          <span className="chip-label">{content.play.light}</span>
         </button>
 
         <button
@@ -242,9 +256,12 @@ export function Room() {
           style={place(objects.mug.area)}
           onClick={() => setReaction(Date.now())}
         >
-          <Crop id="mug" />
           <Glow id="mug" />
           <span className="label">{extras.mug}</span>
+          <span className="chip-icon" aria-hidden="true">
+            <Icon rects={mugIcon} size={24} />
+          </span>
+          <span className="chip-label">{content.play.coffee}</span>
         </button>
 
         <button
@@ -258,13 +275,14 @@ export function Room() {
           aria-label={needsGesture ? `${content.music.switchLabel}: ${soundCaption}` : content.music.switchLabel}
           onClick={toggleSound}
         >
-          <Crop id="headphones">
-            <SoundBadge className="on-card" style={badgeOnCard} />
-          </Crop>
           <Glow id="headphones" />
           <SoundBadge className="on-room" style={badgeOnRoom} />
           <span className="label">{soundCaption}</span>
+          <SoundBadge className="on-chip" />
+          <span className="chip-label">{soundCaption}</span>
         </button>
+
+        <MusicPlayer />
       </section>
       <p className="toast" role="status">
         {reaction > 0 && <span key={reaction}>{extras.mugReaction}</span>}

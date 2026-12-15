@@ -15,13 +15,15 @@ export const monitorPortrait = { src: '/images/monitor-portrait.png', area: [755
 
 /** area: zona pulsable. glow: silueta luminosa. crop: recorte que se muestra en móvil. */
 const crops: Record<ObjectId, Rect> = {
-  monitorLeft: [728, 268, 235, 176],
-  monitorRight: [922, 285, 235, 176],
-  board: [1150, 95, 440, 330],
-  notebook: [1130, 445, 192, 144],
-  drawer: [1300, 520, 380, 285],
+  // Recortes de las seis tarjetas móviles, todos 4:3.
+  monitorLeft: [728, 266, 240, 180],
+  monitorRight: [920, 285, 240, 180],
+  board: [1140, 88, 460, 345],
+  notebook: [1135, 468, 200, 150],
+  drawer: [1270, 478, 400, 300],
+  figure: [915, 68, 172, 129],
+  // Estos tres son botones pequeños en móvil y no usan recorte.
   lamp: [570, 265, 200, 200],
-  figure: [945, 70, 130, 130],
   mug: [1095, 400, 120, 120],
   headphones: [1213, 395, 110, 110],
 };

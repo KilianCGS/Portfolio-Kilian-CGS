@@ -204,6 +204,7 @@ export const es: Content = {
       en: 'Vista previa del CV en inglés, con perfil, experiencia, proyectos y competencias.',
     },
   },
+  play: { title: 'Juega con la habitación', subtitle: 'Pequeños secretos del escritorio', light: 'Luz', coffee: 'Café', sound: 'Sonido' },
   music: {
     label: 'Música ambiental',
     play: 'Reproducir música',

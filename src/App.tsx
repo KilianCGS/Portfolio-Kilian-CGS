@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { MusicPlayer } from './components/MusicPlayer';
 import { Panel } from './components/Panel';
 import { Room } from './components/Room';
 import { TopBar } from './components/TopBar';
@@ -60,7 +59,6 @@ export function App() {
       </a>
       <TopBar current={first} />
       <Room />
-      <MusicPlayer />
       {section && (
         <Panel title={title} view={path} variant={section}>
           {section === 'proyectos' && slug ? (

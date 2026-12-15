@@ -204,6 +204,7 @@ export const en: Content = {
       en: 'Preview of the CV in English, with profile, experience, projects and skills.',
     },
   },
+  play: { title: 'Play with the room', subtitle: 'Little desk secrets', light: 'Light', coffee: 'Coffee', sound: 'Sound' },
   music: {
     label: 'Ambient music',
     play: 'Play music',

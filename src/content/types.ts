@@ -90,6 +90,7 @@ export interface Content {
     unavailable: string;
     previewAlt: { es: string; en: string };
   };
+  play: { title: string; subtitle: string; light: string; coffee: string; sound: string };
   music: {
     label: string;
     play: string;
