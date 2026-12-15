@@ -63,6 +63,10 @@ export const en: Content = {
         text: "This is my main personal project. According to its README, the design, narrative, art direction and scene placement are mine. I work with an AI-assisted development workflow, and the art was created with AI tools and retouched by me.",
       },
       repo: 'https://github.com/KilianCGS/unusual-plague',
+      images: [
+        { src: "/images/projects/unusual-plague-1.jpg", alt: "Unusual Plague title screen: a medieval town street at night, with the plague doctor seen from behind." },
+        { src: "/images/projects/unusual-plague-2.jpg", alt: "In-game scene: the doctor's room, with a bed, wardrobe, a desk with books and a candle, and a dialogue box explaining the mission." },
+      ],
       demo: 'https://unusual-plague.vercel.app/',
     },
     {
@@ -97,6 +101,9 @@ export const en: Content = {
       roleNote:
         'I used an AI assistant to review the structure, fix the Prisma setup and suggest improvements to the data schema, such as the search field. It is documented in the repository itself.',
       repo: 'https://github.com/KilianCGS/MAIn-Course-recipe-processor',
+      images: [
+        { src: "/images/projects/main-course-1.jpg", alt: "MAIn Course interface with the ingredients garlic and tomato added and a list of filtered recipes below." },
+      ],
     },
     {
       slug: 'magic-coding-adventure',
@@ -127,6 +134,9 @@ export const en: Content = {
       },
       roleNote: 'This is a project by a team of four; here I describe only my part.',
       repo: 'https://github.com/KilianCGS/fspt-122-Magic-Coding-Adventure-proyecto-final-',
+      images: [
+        { src: "/images/projects/magic-coding-adventure-1.jpg", alt: "Magic Coding Adventure title screen: a pixel art castle at sunset with the Create user and Log in buttons." },
+      ],
     },
   ],
   timeline: {
