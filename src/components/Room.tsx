@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
 import { navigate } from '../router';
-import { image, objects, portrait, screen, sprites, type ObjectId, type Rect } from '../scene';
+import { image, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
 const links: { section: Section; id: ObjectId }[] = [
   { section: 'proyectos', id: 'computer' },
@@ -55,6 +55,7 @@ function Crop({ id }: { id: ObjectId }) {
 
 export function Room() {
   const content = useContent();
+
   const [lightOn, setLightOn] = useState(true);
   // Cada número nuevo reinicia el aviso de la taza.
   const [reaction, setReaction] = useState(0);
@@ -74,12 +75,7 @@ export function Room() {
       <section className={`stage${lightOn ? '' : ' lights-off'}`} aria-label={content.ui.room}>
         <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />
         <img className="screen" src={screen.src} style={{ ...place(screen.area), transform: `matrix(1, ${screen.skew[0]}, ${screen.skew[1]}, 1, 0, 0)` }} alt="" />
-        <img
-          className="portrait"
-          src={portrait.src}
-          style={{ ...place(portrait.area), transform: `matrix(1, ${portrait.skew}, 0, 1, 0, 0)` }}
-          alt={content.ui.portraitAlt}
-        />
+        <img className="monitor-portrait" src={monitorPortrait.src} style={place(monitorPortrait.area)} alt="" />
         <div className="effects" aria-hidden="true">
           <span className="darkness" />
           {sprites.map(({ id, area, frames, seconds }) => (

@@ -10,8 +10,8 @@ export type ObjectId = keyof typeof shapes;
 /** Pantalla del monitor derecho (en perspectiva): esquina superior izquierda, tamaño e inclinación. */
 export const screen = { src: '/images/screens/unusual-plague.jpg', area: [956, 316, 168, 100] as Rect, skew: [15 / 168, -2 / 100] as [number, number] };
 
-/** Cuadro con el retrato en la pared derecha, inclinado como el tablón. Solo decoración. */
-export const portrait = { src: '/images/portrait-frame.png', area: [1596, 205, 74, 112] as Rect, skew: 0.14 };
+/** Imagen corporativa en la pantalla del monitor izquierdo, ya en perspectiva (scripts/monitor_portrait.py). */
+export const monitorPortrait = { src: '/images/monitor-portrait.png', area: [755, 295, 180, 120] as Rect };
 
 /** area: zona pulsable. glow: silueta luminosa. crop: recorte que se muestra en móvil. */
 const crops: Record<ObjectId, Rect> = {

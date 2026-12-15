@@ -109,7 +109,7 @@ a { color: var(--amber); }
   .topbar ul { gap: 2px; flex-wrap: nowrap; }
   .viewport { display: block; overflow-y: auto; }
   .stage { position: static; width: 100%; height: auto; max-width: 640px; margin: 0 auto; padding: 10px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .room-image, .effects, .screen, .glow, .portrait { display: none; }
+  .room-image, .effects, .screen, .glow, .monitor-portrait { display: none; }
   .hotspot { position: relative; left: auto; top: auto; width: auto; height: auto; grid-column: span 3; display: flex; flex-direction: column; align-self: start; overflow: hidden; border: 2px solid var(--wood); border-radius: 8px; background: var(--ink); }
   .hotspot:focus-visible { outline: 3px solid var(--amber); }
   .crop { display: block; width: 100%; }
@@ -217,6 +217,6 @@ a { color: var(--amber); }
 .cv-preview img { width: 100%; height: auto; }
 .cv-preview:hover { border-color: var(--amber); }
 
-/* Cuadro con el retrato: decoración sobre la pared, sin interacción */
-.portrait { filter: brightness(0.82); position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform-origin: 0 0; image-rendering: pixelated; pointer-events: none; }
+/* Imagen corporativa en el monitor izquierdo: ya viene deformada en perspectiva */
+.monitor-portrait { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
 .about-portrait { float: right; width: 104px; height: auto; margin: 0 0 8px 16px; image-rendering: pixelated; }
