@@ -82,5 +82,17 @@ export interface Content {
     intro: string;
     github: { label: string; url: string };
     linkedin: { label: string; url: string };
+    form: {
+      title: string;
+      name: string;
+      email: string;
+      message: string;
+      send: string;
+      sending: string;
+      success: string;
+      error: string;
+      notConfigured: string;
+      errors: { name: string; email: string; message: string };
+    };
   };
 }

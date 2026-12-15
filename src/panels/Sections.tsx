@@ -1,4 +1,5 @@
 import { useContent } from '../i18n';
+import { ContactForm } from './ContactForm';
 
 function Entries({ entries }: { entries: { title: string; place: string; period: string; points?: string[] }[] }) {
   return (
@@ -90,6 +91,8 @@ export function Contact() {
           {contact.github.label} ↗
         </a>
       </p>
+      <h3>{contact.form.title}</h3>
+      <ContactForm />
     </>
   );
 }

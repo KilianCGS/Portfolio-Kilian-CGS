@@ -195,5 +195,21 @@ export const es: Content = {
     intro: 'Escríbeme por donde te resulte más cómodo.',
     github: { label: 'GitHub · KilianCGS', url: 'https://github.com/KilianCGS' },
     linkedin: { label: 'LinkedIn · kiliancgs', url: 'https://www.linkedin.com/in/kiliancgs/' },
+    form: {
+      title: 'O envíame un mensaje',
+      name: 'Nombre',
+      email: 'Tu correo, para responderte',
+      message: 'Mensaje',
+      send: 'Enviar mensaje',
+      sending: 'Enviando…',
+      success: '¡Gracias! Tu mensaje se ha enviado y te responderé lo antes posible.',
+      error: 'No se ha podido enviar el mensaje. Inténtalo de nuevo en un rato o escríbeme por LinkedIn.',
+      notConfigured: 'El formulario todavía no está activo. Mientras tanto, escríbeme por LinkedIn.',
+      errors: {
+        name: 'Escribe tu nombre.',
+        email: 'Escribe un correo válido para poder responderte.',
+        message: 'Escribe un mensaje de al menos 10 caracteres.',
+      },
+    },
   },
 };

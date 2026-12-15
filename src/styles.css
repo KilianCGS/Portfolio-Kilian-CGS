@@ -178,3 +178,17 @@ a { color: var(--amber); }
 .cv-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .cv-option { padding: 0 16px 12px; border: 2px solid var(--plum); background: var(--ink); }
 .cv-option h3 { margin-top: 14px; }
+
+/* Formulario de contacto */
+.contact-form { display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; }
+.field label { font: 700 0.9rem var(--pixel); color: var(--amber); }
+.field input, .field textarea { width: 100%; padding: 10px 12px; font: inherit; color: var(--cream); background: var(--ink); border: 2px solid var(--wood); border-radius: 0; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.field [aria-invalid='true'] { border-color: #ff8a7a; }
+.field-error { margin: 0; color: #ffb4a8; font-size: 0.95rem; }
+.field-error::before { content: '✕ '; }
+.success { margin: 0; padding: 10px 12px; color: var(--ink); background: var(--cream); border: 3px solid var(--amber); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.button:disabled { opacity: 0.6; cursor: progress; }

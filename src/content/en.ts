@@ -195,5 +195,21 @@ export const en: Content = {
     intro: 'Reach me whichever way is easiest for you.',
     github: { label: 'GitHub · KilianCGS', url: 'https://github.com/KilianCGS' },
     linkedin: { label: 'LinkedIn · kiliancgs', url: 'https://www.linkedin.com/in/kiliancgs/' },
+    form: {
+      title: 'Or send me a message',
+      name: 'Name',
+      email: 'Your email, so I can reply',
+      message: 'Message',
+      send: 'Send message',
+      sending: 'Sending…',
+      success: "Thank you! Your message has been sent and I'll reply as soon as I can.",
+      error: "The message couldn't be sent. Please try again in a while or reach me on LinkedIn.",
+      notConfigured: "The form isn't active yet. In the meantime, reach me on LinkedIn.",
+      errors: {
+        name: 'Please enter your name.',
+        email: 'Please enter a valid email so I can reply.',
+        message: 'Please write a message of at least 10 characters.',
+      },
+    },
   },
 };
