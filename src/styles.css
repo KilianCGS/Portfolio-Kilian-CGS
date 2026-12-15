@@ -33,34 +33,34 @@ a { color: var(--amber); }
 .topbar a { display: flex; align-items: center; min-width: 44px; justify-content: center; min-height: 44px; padding: 0 12px; font-family: var(--pixel); color: var(--cream); text-decoration: none; border: 2px solid transparent; }
 .topbar a:hover, .topbar a[aria-current] { border-color: var(--amber); color: var(--amber); }
 
-/* Escena: 16:9 que cabe siempre en el hueco, sin scroll */
+/* Escena: la imagen completa siempre visible, sin scroll */
 .viewport { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; container-type: size; }
-.stage { position: relative; width: min(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9; }
-.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; }
-.backdrop-tall { display: none; }
-.glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 26% 52%, rgb(255 190 90 / 0.3), transparent 42%); transition: opacity 0.4s; }
-.lights-off .glow { opacity: 0; }
-.lights-off .backdrop { filter: brightness(0.6); }
+.stage { position: relative; width: min(100cqw, calc(100cqh * 1672 / 941)); aspect-ratio: 1672 / 941; }
+.room-image { display: block; width: 100%; height: 100%; }
+.effects, .effects span { position: absolute; inset: 0; pointer-events: none; }
+.darkness { background: rgb(8 6 28 / 0.55); opacity: 0; transition: opacity 0.4s; }
+.lamp-glow { mix-blend-mode: screen; background: radial-gradient(ellipse 14% 22% at 41% 46%, rgb(255 170 60 / 0.35), transparent 100%); transition: opacity 0.4s; }
+.moon-glow { mix-blend-mode: screen; background: radial-gradient(circle at 11.7% 25.5%, rgb(150 180 255 / 0.4), transparent 6%); animation: breathe 6s ease-in-out infinite; }
+.screen-glow { mix-blend-mode: screen; opacity: 0; transition: opacity 0.3s; background: radial-gradient(ellipse 17% 13% at 54.5% 48%, rgb(90 120 255 / 0.55), transparent 100%); }
+.stage:has(.hotspot-computer:is(:hover, :focus-visible)) .screen-glow { opacity: 1; }
+.lights-off .darkness { opacity: 1; }
+.lights-off .lamp-glow { opacity: 0; }
+@keyframes breathe { 50% { opacity: 0.45; } }
 
-.hotspot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.sprite { width: 100%; height: 100%; display: block; transition: transform 0.15s, filter 0.15s; }
-.hotspot:hover .sprite, .hotspot:focus-visible .sprite { transform: translateY(-3px); filter: drop-shadow(2px 0 var(--amber)) drop-shadow(-2px 0 var(--amber)) drop-shadow(0 2px var(--amber)) drop-shadow(0 -2px var(--amber)); }
-.label { position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); z-index: 2; white-space: nowrap; font: 600 clamp(0.7rem, 1.4cqw, 1rem) var(--pixel); background: var(--ink); border: 2px solid var(--wood); padding: 1px 8px; }
+.hotspot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; color: inherit; cursor: pointer; transition: box-shadow 0.15s, border-color 0.15s; }
+.hotspot:hover, .hotspot:focus-visible { border-color: rgb(242 180 90 / 0.8); box-shadow: 0 0 18px 2px rgb(242 180 90 / 0.55), inset 0 0 18px rgb(242 180 90 / 0.25); }
+.crop { display: none; }
+.label { position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); z-index: 2; white-space: nowrap; font: 600 clamp(0.7rem, 1.2cqw, 1rem) var(--pixel); background: var(--ink); border: 2px solid var(--wood); padding: 1px 8px; }
 .hotspot:hover .label, .hotspot:focus-visible .label { border-color: var(--amber); color: var(--amber); }
 .extra .label { opacity: 0; }
 .extra:hover .label, .extra:focus-visible .label { opacity: 1; }
+.hotspot-computer .label, .hotspot-drawer .label { top: 50%; transform: translate(-50%, -50%); }
 
-.hotspot-window { --x: 6%; --y: 10%; --w: 22%; --h: 34%; }
-.hotspot-board { --x: 38%; --y: 8%; --w: 26%; --h: 28%; }
-.hotspot-computer { --x: 40%; --y: 42%; --w: 23%; --h: 26%; }
-.hotspot-notebook { --x: 29%; --y: 63%; --w: 11%; --h: 10%; }
-.hotspot-drawer { --x: 70%; --y: 76%; --w: 18%; --h: 13%; }
-.hotspot-lamp { --x: 18%; --y: 46%; --w: 10%; --h: 22%; }
-.hotspot-mug { --x: 67%; --y: 58.8%; --w: 6%; --h: 9%; }
-.hotspot-figure { --x: 80%; --y: 21%; --w: 7%; --h: 14%; }
-
-.reacting .sprite { animation: hop 0.5s steps(4) 2; }
-@keyframes hop { 50% { transform: translateY(-10%); } }
+/* Vapor de la taza al pulsarla */
+.hotspot-mug.reacting::before { content: ''; position: absolute; left: 30%; bottom: 80%; width: 6px; height: 22px; border-radius: 6px; background: rgb(246 227 193 / 0.7); filter: blur(2px); animation: steam 1.4s ease-out 2 both; }
+.hotspot-figure.reacting { animation: hop 0.5s steps(4) 2; }
+@keyframes steam { from { opacity: 0.9; transform: translateY(0); } to { opacity: 0; transform: translate(6px, -28px) scaleY(1.5); } }
+@keyframes hop { 50% { transform: translateY(-8%); } }
 .toast { position: absolute; left: 50%; top: 1%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 90%; z-index: 3; }
 .toast span { display: block; background: var(--cream); color: var(--ink); padding: 4px 12px; border: 3px solid var(--wood); }
 
@@ -91,32 +91,27 @@ a { color: var(--amber); }
 .timeline h3 { margin-bottom: 0; }
 .timeline p { margin-top: 2px; }
 
-/* Composición vertical propia */
+/* Vertical: tarjetas grandes recortadas de la misma habitación */
 @media (max-aspect-ratio: 4/5) {
   .topbar { justify-content: center; text-align: center; padding: 6px 2px; }
   .topbar a { padding: 0; font-size: 0.72rem; }
   .topbar ul { gap: 2px; flex-wrap: nowrap; }
-  .viewport { overflow-y: auto; }
-  .stage { width: min(100cqw, max(300px, calc(100cqh * 9 / 16))); aspect-ratio: 9 / 16; align-self: start; }
-  .backdrop-wide { display: none; }
-  .backdrop-tall { display: block; }
-  .glow { background: radial-gradient(circle at 14% 45%, rgb(255 190 90 / 0.3), transparent 40%); }
-  .label, .extra .label { opacity: 1; font-size: 0.8rem; }
-  .hotspot-window { --x: 5%; --y: 4%; --w: 42%; --h: 21%; }
-  .hotspot-board { --x: 52%; --y: 6%; --w: 44%; --h: 17%; }
-  .hotspot-figure { --x: 72%; --y: 27%; --w: 15%; --h: 11%; }
-  .hotspot-lamp { --x: 4%; --y: 41.5%; --w: 20%; --h: 16%; }
-  .hotspot-computer { --x: 26%; --y: 39.5%; --w: 50%; --h: 18%; }
-  .hotspot-mug { --x: 79%; --y: 50%; --w: 15%; --h: 7.5%; }
-  .hotspot-notebook { --x: 8%; --y: 65%; --w: 34%; --h: 11%; }
-  .hotspot-drawer { --x: 51%; --y: 67%; --w: 43%; --h: 11%; }
-  .hotspot-computer .label { top: calc(100% + 10px); }
+  .viewport { display: block; overflow-y: auto; }
+  .stage { width: 100%; max-width: 520px; margin: 0 auto; padding: 10px; aspect-ratio: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .room-image, .effects { display: none; }
+  .hotspot { position: relative; left: auto; top: auto; width: auto; height: auto; grid-column: span 3; display: flex; flex-direction: column; align-self: start; overflow: hidden; border-color: var(--wood); background: var(--ink); }
+  .crop { display: block; width: 100%; }
+  .hotspot .label, .extra .label { position: static; transform: none; opacity: 1; border: 0; padding: 4px 2px; font-size: 0.85rem; align-self: center; }
+  .hotspot-computer { grid-column: 1 / -1; }
+  .extra { grid-column: span 2; }
+  .lights-off .crop { filter: brightness(0.55); }
+  .hotspot-mug.reacting::before { left: 48%; bottom: 60%; }
+  .toast { position: fixed; top: auto; bottom: 12px; }
   .panel { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hotspot:hover .sprite, .hotspot:focus-visible .sprite { transform: none; }
 }
 
 /* Escritorio retro del ordenador */

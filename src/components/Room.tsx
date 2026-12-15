@@ -1,16 +1,43 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { content } from '../content';
 import type { Section } from '../content/types';
 import { navigate } from '../router';
-import { RoomBackground, Sprite, type SpriteName } from './Art';
+import { image, objects, type ObjectId, type Rect } from '../scene';
 
-const objects: { section: Section; sprite: SpriteName }[] = [
-  { section: 'proyectos', sprite: 'computer' },
-  { section: 'trayectoria', sprite: 'board' },
-  { section: 'sobre-mi', sprite: 'notebook' },
-  { section: 'cv', sprite: 'drawer' },
-  { section: 'contacto', sprite: 'window' },
+const links: { section: Section; id: ObjectId }[] = [
+  { section: 'proyectos', id: 'computer' },
+  { section: 'contacto', id: 'window' },
+  { section: 'trayectoria', id: 'board' },
+  { section: 'sobre-mi', id: 'notebook' },
+  { section: 'cv', id: 'drawer' },
 ];
+
+const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+
+/** Sitúa un elemento sobre la imagen; sigue alineado a cualquier tamaño. */
+const place = ([x, y, width, height]: Rect) =>
+  ({
+    '--x': percent(x, image.width),
+    '--y': percent(y, image.height),
+    '--w': percent(width, image.width),
+    '--h': percent(height, image.height),
+  }) as CSSProperties;
+
+function Crop({ id }: { id: ObjectId }) {
+  const [x, y, width, height] = objects[id].crop;
+  return (
+    <span
+      className="crop"
+      aria-hidden="true"
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        backgroundImage: `url(${image.src})`,
+        backgroundSize: `${(image.width / width) * 100}% auto`,
+        backgroundPosition: `${percent(x, image.width - width)} ${percent(y, image.height - height)}`,
+      }}
+    />
+  );
+}
 
 export function Room() {
   const [lightOn, setLightOn] = useState(true);
@@ -29,36 +56,49 @@ export function Room() {
         {content.name} — {content.tagline}
       </h1>
       <section className={`stage${lightOn ? '' : ' lights-off'}`} aria-label={content.ui.room}>
-        <RoomBackground />
-        <div className="glow" aria-hidden="true" />
+        <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />
+        <div className="effects" aria-hidden="true">
+          <span className="darkness" />
+          <span className="lamp-glow" />
+          <span className="moon-glow" />
+          <span className="screen-glow" />
+        </div>
 
-        {objects.map(({ section, sprite }) => (
+        {links.map(({ section, id }) => (
           <button
             key={section}
             type="button"
-            className={`hotspot hotspot-${sprite}`}
+            className={`hotspot hotspot-${id}`}
+            style={place(objects[id].area)}
             data-section={section}
             aria-haspopup="dialog"
             onClick={() => navigate(`/${section}`)}
           >
-            <Sprite name={sprite} />
+            <Crop id={id} />
             <span className="label">{content.nav[section]}</span>
           </button>
         ))}
 
-        <button type="button" className="hotspot extra hotspot-lamp" aria-pressed={lightOn} onClick={() => setLightOn(!lightOn)}>
-          <Sprite name="lamp" />
+        <button
+          type="button"
+          className="hotspot extra hotspot-lamp"
+          style={place(objects.lamp.area)}
+          aria-pressed={lightOn}
+          onClick={() => setLightOn(!lightOn)}
+        >
+          <Crop id="lamp" />
           <span className="label">{extras.lamp}</span>
         </button>
 
-        {(['mug', 'figure'] as const).map((who) => (
+        {(['figure', 'mug'] as const).map((who) => (
           <button
             key={who}
             type="button"
             className={`hotspot extra hotspot-${who}${reaction?.who === who ? ' reacting' : ''}`}
+            style={place(objects[who].area)}
             onClick={() => setReaction({ who, id: Date.now() })}
           >
-            <Sprite name={who} />
+            <Crop id={who} />
             <span className="label">{extras[who]}</span>
           </button>
         ))}
