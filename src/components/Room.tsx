@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
 import { navigate } from '../router';
-import { image, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
+import { image, labelSide, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
 const links: { section: Section; id: ObjectId }[] = [
   { section: 'proyectos', id: 'computer' },
@@ -53,8 +53,48 @@ function Crop({ id }: { id: ObjectId }) {
   );
 }
 
+/** Coloca cada etiqueta junto a su objeto sin salirse del hueco visible de la escena (ni de la barra superior). */
+function placeLabels(viewport: HTMLElement) {
+  const bounds = viewport.getBoundingClientRect();
+  const margin = 8;
+  const gap = 6;
+  viewport.querySelectorAll<HTMLElement>('.hotspot').forEach((button) => {
+    const label = button.querySelector<HTMLElement>('.label');
+    if (!label) return;
+    if (getComputedStyle(label).position !== 'absolute') {
+      label.removeAttribute('style'); // composición móvil: la etiqueta va dentro de la tarjeta
+      return;
+    }
+    const box = button.getBoundingClientRect();
+    const { offsetWidth: width, offsetHeight: height } = label;
+    const spots = { top: box.top - height - gap, bottom: box.bottom + gap, center: box.top + box.height / 2 - height / 2 };
+    const prefer = button.dataset.label as keyof typeof spots;
+    const order = [prefer, ...(['bottom', 'top', 'center'] as const).filter((side) => side !== prefer)];
+    const minY = bounds.top + margin;
+    const maxY = bounds.bottom - margin - height;
+    const side = order.find((candidate) => spots[candidate] >= minY && spots[candidate] <= maxY) ?? 'center';
+    const y = Math.min(maxY, Math.max(minY, spots[side]));
+    const x = Math.min(bounds.right - margin - width, Math.max(bounds.left + margin, box.left + box.width / 2 - width / 2));
+    label.style.left = `${x - box.left}px`;
+    label.style.top = `${y - box.top}px`;
+    label.style.bottom = 'auto';
+    label.style.transform = 'none';
+  });
+}
+
 export function Room() {
   const content = useContent();
+  const viewport = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const update = () => placeLabels(element);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [content]);
 
   const [lightOn, setLightOn] = useState(true);
   // Cada número nuevo reinicia el aviso de la taza.
@@ -68,7 +108,7 @@ export function Room() {
   }, [reaction]);
 
   return (
-    <main className="viewport">
+    <main className="viewport" ref={viewport}>
       <h1 className="visually-hidden">
         {content.name} — {content.title}
       </h1>
@@ -99,6 +139,7 @@ export function Room() {
             className={`hotspot hotspot-${id}`}
             style={place(objects[id].area)}
             data-section={section}
+            data-label={labelSide[id]}
             aria-haspopup="dialog"
             onClick={() => navigate(`/${section}`)}
           >
@@ -111,6 +152,7 @@ export function Room() {
         <button
           type="button"
           className="hotspot extra hotspot-lamp"
+          data-label={labelSide.lamp}
           style={place(objects.lamp.area)}
           aria-pressed={lightOn}
           onClick={() => setLightOn(!lightOn)}
@@ -120,7 +162,8 @@ export function Room() {
           <span className="label">{extras.lamp}</span>
         </button>
 
-        <button type="button" className="hotspot extra hotspot-figure" style={place(objects.figure.area)} onClick={() => navigate('/proyectos/unusual-plague')}>
+        <button type="button" className="hotspot extra hotspot-figure"
+          data-label={labelSide.figure} style={place(objects.figure.area)} onClick={() => navigate('/proyectos/unusual-plague')}>
           <Crop id="figure" />
           <Glow id="figure" />
           <span className="label">
@@ -129,7 +172,8 @@ export function Room() {
           </span>
         </button>
 
-        <button type="button" className="hotspot extra hotspot-mug" style={place(objects.mug.area)} onClick={() => setReaction(Date.now())}>
+        <button type="button" className="hotspot extra hotspot-mug"
+          data-label={labelSide.mug} style={place(objects.mug.area)} onClick={() => setReaction(Date.now())}>
           <Crop id="mug" />
           <Glow id="mug" />
           <span className="label">{extras.mug}</span>

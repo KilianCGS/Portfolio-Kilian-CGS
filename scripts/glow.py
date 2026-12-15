@@ -1,15 +1,21 @@
-"""Genera las siluetas luminosas de los objetos de la habitación.
+"""Genera los contornos luminosos de los objetos de la habitación.
 
 Uso: python scripts/glow.py  (requiere Pillow). Escribe public/images/glow/*.png y src/shapes.ts.
-Cada contorno está trazado sobre un recorte ampliado: (origen, ampliación, puntos).
+
+Para cada objeto hay un trazado aproximado (origen, ampliación, puntos). Ese trazado se ajusta al borde oscuro que el
+propio dibujo tiene alrededor de cada objeto, se limpia y se suaviza, y con la silueta resultante se dibuja un trazo
+fino y un brillo difuso a doble resolución (sin bloques de píxeles).
 """
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-PIXEL = 3  # tamaño de cada "píxel" de la silueta, en píxeles de la ilustración
-PAD = 4 * PIXEL
+ROOM = ROOT / 'public/images/portfolio-room.png'
+SCALE = 2          # los PNG salen al doble de la resolución de la ilustración
+PAD = 20           # margen (en px de la ilustración) para que quepa el brillo
+SEARCH = 8         # hasta dónde (px) puede moverse el contorno desde el trazado aproximado
+DARK = 18          # luminosidad por debajo de la cual un píxel cuenta como borde del dibujo
 
 SHAPES = {
     'window': ((120, 30), 2, '40,185 60,165 130,150 150,130 215,135 270,140 670,70 700,80 790,40 830,25 850,55 845,90 800,100 800,230 820,420 805,480 830,640 820,720 735,740 705,700 250,830 240,860 200,880 150,880 155,800 100,760 100,640 90,600 95,300 85,250 60,235 38,215'),
@@ -21,39 +27,82 @@ SHAPES = {
     'lamp': ((560, 240), 4, '395,205 380,190 345,185 335,215 165,380 95,400 90,450 120,485 160,480 260,720 155,810 160,870 220,900 355,900 400,820 400,720 335,715 215,470 185,440 190,400 360,265 392,268 405,312 480,320 600,300 690,240 713,195 670,110 580,100 545,78 500,72 465,95 415,150'),
     'mug': ((1090, 380), 4, '110,300 190,290 290,300 300,345 350,355 358,440 330,462 300,470 330,500 332,535 240,575 130,570 65,530 62,500 105,490'),
 }
+# Polígonos que se suman al trazado: los libros apilados forman un solo conjunto con la cajonera.
+EXTRA = {'drawer': [[(1394, 506), (1404, 481), (1404, 470), (1526, 470), (1526, 556), (1394, 556)]]}
 
-# De dentro afuera: crema, ámbar y ámbar tenue. Escalones planos, sin degradados.
-RINGS = [(255, 240, 200, 215), (242, 180, 90, 130), (242, 180, 90, 50)]
+CREAM, AMBER = (255, 240, 205), (242, 176, 84)
 
 
-def outline(points):
+def blur(mask, radius):
+    return mask.filter(ImageFilter.GaussianBlur(radius))
+
+
+def silhouette(room, name, points):
+    """Silueta (máscara L a resolución 1x) ajustada al borde del dibujo. Devuelve (máscara, esquina superior izquierda)."""
     xs, ys = [p[0] for p in points], [p[1] for p in points]
-    x, y = int(min(xs)), int(min(ys))
-    width, height = int(max(xs)) - x, int(max(ys)) - y
-    size = (-(-(width + 2 * PAD) // PIXEL), -(-(height + 2 * PAD) // PIXEL))
+    x0, y0 = int(min(xs)) - PAD, int(min(ys)) - PAD
+    x1, y1 = int(max(xs)) + PAD, int(max(ys)) + PAD
+    for extra in EXTRA.get(name, []):
+        x0, y0 = min(x0, int(min(p[0] for p in extra)) - PAD), min(y0, int(min(p[1] for p in extra)) - PAD)
+        x1, y1 = max(x1, int(max(p[0] for p in extra)) + PAD), max(y1, int(max(p[1] for p in extra)) + PAD)
+    size = (x1 - x0, y1 - y0)
 
-    mask = Image.new('L', size, 0)
-    ImageDraw.Draw(mask).polygon([((px - x + PAD) / PIXEL, (py - y + PAD) / PIXEL) for px, py in points], fill=255)
+    rough = Image.new('L', size, 0)
+    draw = ImageDraw.Draw(rough)
+    draw.polygon([(x - x0, y - y0) for x, y in points], fill=255)
+    for extra in EXTRA.get(name, []):
+        draw.polygon([(x - x0, y - y0) for x, y in extra], fill=255)
 
-    glow = Image.new('RGBA', size, (0, 0, 0, 0))
-    inner = mask
-    for colour in RINGS:
-        outer = inner.filter(ImageFilter.MaxFilter(3))
-        glow.paste(Image.new('RGBA', size, colour), mask=ImageChops.subtract(outer, inner))
-        inner = outer
-    full = (size[0] * PIXEL, size[1] * PIXEL)
-    return (x, y, width, height), glow.resize(full, Image.NEAREST)
+    luminosity = room.convert('L').crop((x0, y0, x1, y1))
+    region = rough.filter(ImageFilter.MaxFilter(2 * SEARCH + 1))
+    barrier = ImageChops.multiply(luminosity.point(lambda v: 255 if v < DARK else 0), region).filter(ImageFilter.MaxFilter(3))
+    free = ImageChops.invert(barrier)
+    ImageDraw.floodfill(free, (0, 0), 128, thresh=0)   # el exterior: todo lo alcanzable sin cruzar el borde
+    snapped = free.point(lambda v: 0 if v == 128 else 255)
+    # Se une el interior del trazado (cierra huecos si el borde del dibujo no es continuo) y se limita a la zona de búsqueda.
+    snapped = ImageChops.lighter(snapped, rough.filter(ImageFilter.MinFilter(2 * 5 + 1)))
+    snapped = ImageChops.multiply(snapped, region)
+    # Limpieza: quita apéndices finos y cierra rendijas.
+    snapped = snapped.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
+    snapped = snapped.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+    # Rellena los huecos cerrados que no forman parte del exterior (p. ej. el interior de una anilla).
+    outside = ImageChops.invert(snapped)
+    ImageDraw.floodfill(outside, (0, 0), 128, thresh=0)
+    snapped = ImageChops.lighter(snapped, outside.point(lambda v: 255 if v == 255 else 0))
+    return snapped, (x0, y0)
+
+
+def render(mask):
+    """Trazo fino claro + brillo cálido difuso, a SCALE x, con bordes suaves."""
+    big = mask.resize((mask.width * SCALE, mask.height * SCALE), Image.BICUBIC)
+    core = blur(blur(big, 2.4).point(lambda v: 255 if v > 127 else 0), 0.9)          # silueta suavizada
+    expanded = blur(core, 3.0).point(lambda v: 255 if v > 48 else round(v * 255 / 48))  # ~1,5 px hacia fuera
+    stroke = ImageChops.subtract(expanded, core)
+    halo = ImageChops.subtract(blur(core, 7).point(lambda v: round(v * 0.62)), core)
+    haze = ImageChops.subtract(blur(core, 15).point(lambda v: round(v * 0.42)), core)
+    glow_alpha = ImageChops.add(halo, haze)
+
+    out = Image.new('RGBA', big.size, AMBER + (0,))
+    out.putalpha(glow_alpha)
+    line = Image.new('RGBA', big.size, CREAM + (0,))
+    line.putalpha(stroke.point(lambda v: round(v * 0.96)))
+    return Image.alpha_composite(out, line)
 
 
 def main():
-    out = ROOT / 'public/images/glow'
-    out.mkdir(parents=True, exist_ok=True)
+    room = Image.open(ROOM).convert('RGB')
+    out_dir = ROOT / 'public/images/glow'
+    out_dir.mkdir(parents=True, exist_ok=True)
     lines = []
     for name, ((ox, oy), zoom, raw) in SHAPES.items():
         points = [(ox + int(px) / zoom, oy + int(py) / zoom) for px, py in (p.split(',') for p in raw.split())]
-        box, glow = outline(points)
-        glow.save(out / f'{name}.png', optimize=True)
-        lines.append(f'  {name}: {{ box: {list(box)}, glow: {[box[0] - PAD, box[1] - PAD, *glow.size]} }},')
+        mask, (x0, y0) = silhouette(room, name, points)
+        box = mask.getbbox()
+        if box is None:
+            raise SystemExit(f'{name}: silueta vacía')
+        render(mask).save(out_dir / f'{name}.png', optimize=True)
+        area = [x0 + box[0], y0 + box[1], box[2] - box[0], box[3] - box[1]]
+        lines.append(f'  {name}: {{ box: {area}, glow: {[x0, y0, mask.width, mask.height]} }},')
     (ROOT / 'src/shapes.ts').write_text(
         '// Generado por scripts/glow.py. No editar a mano.\n'
         'export const shapes = {\n' + '\n'.join(lines) + '\n} satisfies Record<string, { box: Rect; glow: Rect }>;\n\n'

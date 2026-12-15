@@ -49,7 +49,7 @@ a { color: var(--amber); }
 .hotspot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 /* La silueta sustituye al marco: ratón y teclado reciben la misma respuesta. */
 .hotspot:focus-visible { outline: none; }
-.glow { position: absolute; max-width: none; image-rendering: pixelated; pointer-events: none; opacity: 0; }
+.glow { position: absolute; max-width: none; pointer-events: none; opacity: 0; transition: opacity 0.18s; }
 .hotspot:hover .glow, .hotspot:focus-visible .glow { opacity: 1; }
 .crop { display: none; }
 .label { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 2; white-space: nowrap; pointer-events: none; opacity: 0; color: var(--cream); font: 700 clamp(0.75rem, 1.2cqw, 1.05rem) var(--pixel); text-shadow: 2px 0 var(--ink), -2px 0 var(--ink), 0 2px var(--ink), 0 -2px var(--ink), 2px 2px var(--ink), -2px -2px var(--ink), 2px -2px var(--ink), -2px 2px var(--ink); }

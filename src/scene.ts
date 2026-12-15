@@ -25,6 +25,18 @@ const crops: Record<ObjectId, Rect> = {
   mug: [1095, 400, 120, 120],
 };
 
+/** Dónde prefiere ir la etiqueta de cada objeto; si no cabe, Room la recoloca dentro de la escena. */
+export const labelSide: Record<ObjectId, 'top' | 'bottom' | 'center'> = {
+  computer: 'bottom',
+  window: 'bottom',
+  board: 'bottom',
+  notebook: 'bottom',
+  drawer: 'center',
+  lamp: 'top',
+  figure: 'top',
+  mug: 'bottom',
+};
+
 export const objects = Object.fromEntries(
   (Object.keys(shapes) as ObjectId[]).map((id) => [id, { area: shapes[id].box as Rect, glow: shapes[id].glow as Rect, crop: crops[id] }]),
 ) as Record<ObjectId, { area: Rect; glow: Rect; crop: Rect }>;
