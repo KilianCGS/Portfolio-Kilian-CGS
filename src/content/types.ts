@@ -1,28 +1,43 @@
 export type Section = 'proyectos' | 'trayectoria' | 'sobre-mi' | 'cv' | 'contacto';
+export type Lang = 'es' | 'en';
 
 export interface Project {
   slug: string;
   name: string;
+  /** Tipo de proyecto, p. ej. «Proyecto personal». */
+  kind: string;
+  featured?: boolean;
   summary: string;
   stack: string[];
   facts: string[];
   technical: string[];
-  role: { text: string; items?: string[]; pending: boolean };
-  links: { label: string; url: string }[];
-  linksNote?: string;
+  role: { text: string; items?: string[] };
+  roleNote?: string;
+  repo: string;
+  /** Solo si existe una dirección real. */
+  demo?: string;
+  images?: { src: string; alt: string }[];
+}
+
+export interface TimelineEntry {
+  title: string;
+  place: string;
+  period: string;
+  points?: string[];
 }
 
 /** Todo el texto visible. Un idioma nuevo es otro objeto de este tipo. */
 export interface Content {
   name: string;
-  tagline: string;
+  title: string;
+  description: string;
   nav: Record<Section, string>;
   ui: {
     skip: string;
     close: string;
-    pending: string;
     room: string;
     mainNav: string;
+    language: string;
     allProjects: string;
     openProject: string;
     summary: string;
@@ -30,13 +45,33 @@ export interface Content {
     technical: string;
     role: string;
     links: string;
+    gallery: string;
+    featured: string;
+    repo: string;
+    demo: string;
     notFound: string;
   };
   extras: { mug: string; mugReaction: string; figure: string; figureHint: string; lamp: string };
   projects: Project[];
-  timeline: { title: string; text: string }[];
-  timelineNote: string;
-  about: { draft: string; note: string };
-  cv: { text: string };
-  contact: { github: { label: string; url: string }; linkedinPending: string };
+  timeline: {
+    intro: string;
+    experienceTitle: string;
+    educationTitle: string;
+    toolsTitle: string;
+    experience: TimelineEntry[];
+    education: TimelineEntry[];
+    tools: { group: string; items: string[] }[];
+  };
+  about: {
+    paragraphs: string[];
+    qualitiesTitle: string;
+    qualities: { title: string; text: string }[];
+    openToTitle: string;
+    openTo: string[];
+  };
+  contact: {
+    intro: string;
+    github: { label: string; url: string };
+    linkedin: { label: string; url: string };
+  };
 }

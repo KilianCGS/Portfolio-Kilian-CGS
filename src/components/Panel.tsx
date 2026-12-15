@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { content } from '../content';
+import { useContent } from '../i18n';
 import { closeToRoom } from '../router';
+import { LanguageSwitch } from './LanguageSwitch';
 
 export function Panel({ title, view, variant, children }: { title: string; view: string; variant: string; children: ReactNode }) {
+  const content = useContent();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -41,6 +43,7 @@ export function Panel({ title, view, variant, children }: { title: string; view:
           <h2 id="panel-title" ref={heading} tabIndex={-1}>
             {title}
           </h2>
+          <LanguageSwitch />
           <button type="button" className="close" onClick={closeToRoom}>
             <span aria-hidden="true">✕</span>
             {content.ui.close}

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { content } from '../content';
 import type { Section } from '../content/types';
+import { useContent } from '../i18n';
 import { navigate } from '../router';
 import { image, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
@@ -54,6 +54,7 @@ function Crop({ id }: { id: ObjectId }) {
 }
 
 export function Room() {
+  const content = useContent();
   const [lightOn, setLightOn] = useState(true);
   // Cada número nuevo reinicia el aviso de la taza.
   const [reaction, setReaction] = useState(0);
@@ -68,7 +69,7 @@ export function Room() {
   return (
     <main className="viewport">
       <h1 className="visually-hidden">
-        {content.name} — {content.tagline}
+        {content.name} — {content.title}
       </h1>
       <section className={`stage${lightOn ? '' : ' lights-off'}`} aria-label={content.ui.room}>
         <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />

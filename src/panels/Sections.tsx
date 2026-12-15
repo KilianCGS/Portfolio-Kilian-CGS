@@ -1,53 +1,99 @@
-import { content } from '../content';
+import { useContent } from '../i18n';
 
-const { ui } = content;
+function Entries({ entries }: { entries: { title: string; place: string; period: string; points?: string[] }[] }) {
+  return (
+    <ol className="timeline">
+      {entries.map((entry) => (
+        <li key={entry.title}>
+          <p className="period">{entry.period}</p>
+          <h4>{entry.title}</h4>
+          <p className="place">{entry.place}</p>
+          {entry.points && (
+            <ul>
+              {entry.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function Timeline() {
+  const { timeline } = useContent();
   return (
     <>
-      <p className="badge">{ui.pending}</p>
-      <p className="note">{content.timelineNote}</p>
-      <ol className="timeline">
-        {content.timeline.map((entry) => (
-          <li key={entry.title}>
-            <h3>{entry.title}</h3>
-            <p>{entry.text}</p>
-          </li>
+      <p className="note">{timeline.intro}</p>
+      <h3>{timeline.experienceTitle}</h3>
+      <Entries entries={timeline.experience} />
+      <h3>{timeline.educationTitle}</h3>
+      <Entries entries={timeline.education} />
+      <h3>{timeline.toolsTitle}</h3>
+      <dl className="tools">
+        {timeline.tools.map(({ group, items }) => (
+          <div key={group}>
+            <dt>{group}</dt>
+            <dd>
+              <ul className="tags">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
         ))}
-      </ol>
+      </dl>
     </>
   );
 }
 
 export function About() {
+  const { about } = useContent();
   return (
     <>
-      <p className="badge">{ui.pending}</p>
-      <p className="lead">{content.about.draft}</p>
-      <p className="note">{content.about.note}</p>
+      {about.paragraphs.map((paragraph, index) => (
+        <p key={paragraph} className={index === 0 ? 'lead' : undefined}>
+          {paragraph}
+        </p>
+      ))}
+      <h3>{about.qualitiesTitle}</h3>
+      <ul className="qualities">
+        {about.qualities.map(({ title, text }) => (
+          <li key={title}>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+      <h3>{about.openToTitle}</h3>
+      <ul className="tags">
+        {about.openTo.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
     </>
   );
 }
 
 export function Cv() {
-  return (
-    <>
-      <p className="badge">{ui.pending}</p>
-      <p>{content.cv.text}</p>
-    </>
-  );
+  return null;
 }
 
 export function Contact() {
-  const { github, linkedinPending } = content.contact;
+  const { contact } = useContent();
   return (
     <>
+      <p>{contact.intro}</p>
       <p className="actions">
-        <a className="button" href={github.url} target="_blank" rel="noreferrer">
-          {github.label} ↗
+        <a className="button" href={contact.linkedin.url} target="_blank" rel="noreferrer">
+          {contact.linkedin.label} ↗
+        </a>
+        <a className="button" href={contact.github.url} target="_blank" rel="noreferrer">
+          {contact.github.label} ↗
         </a>
       </p>
-      <p className="note">{linkedinPending}</p>
     </>
   );
 }

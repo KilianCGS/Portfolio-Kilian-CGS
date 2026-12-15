@@ -2,10 +2,11 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Panel } from './components/Panel';
 import { Room } from './components/Room';
 import { TopBar } from './components/TopBar';
-import { content, sections } from './content';
+import { sections } from './content';
 import type { Section } from './content/types';
 import { ProjectDetail, ProjectList } from './panels/Projects';
 import { About, Contact, Cv, Timeline } from './panels/Sections';
+import { useContent } from './i18n';
 import { usePath } from './router';
 
 const panels: Record<Section, ReactNode> = {
@@ -17,6 +18,7 @@ const panels: Record<Section, ReactNode> = {
 };
 
 export function App() {
+  const content = useContent();
   const path = usePath();
   const [first = '', slug] = path.split('/').filter(Boolean);
   const section = sections.find((item) => item === first);
@@ -38,8 +40,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = title ? `${title} · ${content.name}` : content.name;
-  }, [title]);
+    document.title = title ? `${title} · ${content.name}` : `${content.name} · ${content.title}`;
+  }, [title, content]);
 
   useEffect(() => {
     if (!section && lastSection.current) {

@@ -1,8 +1,6 @@
 import { Link } from '../components/Link';
-import { content } from '../content';
 import type { Project } from '../content/types';
-
-const { ui } = content;
+import { useContent } from '../i18n';
 
 function Stack({ items }: { items: string[] }) {
   return (
@@ -15,10 +13,15 @@ function Stack({ items }: { items: string[] }) {
 }
 
 export function ProjectList() {
+  const { projects, ui } = useContent();
   return (
     <ul className="cards">
-      {content.projects.map((project) => (
-        <li key={project.slug} className="card">
+      {projects.map((project) => (
+        <li key={project.slug} className={`card${project.featured ? ' featured' : ''}`}>
+          <p className="kind">
+            {project.featured && <span className="badge">{ui.featured}</span>}
+            {project.kind}
+          </p>
           <h3>{project.name}</h3>
           <p>{project.summary}</p>
           <Stack items={project.stack} />
@@ -33,28 +36,45 @@ export function ProjectList() {
 }
 
 export function ProjectDetail({ project }: { project: Project }) {
+  const { ui } = useContent();
   return (
     <article>
       <Link to="/proyectos">{ui.allProjects}</Link>
 
+      <p className="kind">
+        {project.featured && <span className="badge">{ui.featured}</span>}
+        {project.kind}
+      </p>
       <h3>{ui.summary}</h3>
       <p className="lead">{project.summary}</p>
       <Stack items={project.stack} />
 
       <h3>{ui.links}</h3>
-      {project.links.length > 0 && (
-        <p className="actions">
-          {project.links.map((link) => (
-            <a key={link.url} className="button" href={link.url} target="_blank" rel="noreferrer">
-              {link.label} ↗
-            </a>
-          ))}
-        </p>
+      <p className="actions">
+        <a className="button" href={project.repo} target="_blank" rel="noreferrer">
+          {ui.repo} ↗
+        </a>
+        {project.demo && (
+          <a className="button primary" href={project.demo} target="_blank" rel="noreferrer">
+            {ui.demo} ↗
+          </a>
+        )}
+      </p>
+
+      {project.images && project.images.length > 0 && (
+        <>
+          <h3>{ui.gallery}</h3>
+          <ul className="gallery">
+            {project.images.map((image) => (
+              <li key={image.src}>
+                <img src={image.src} alt={image.alt} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-      {project.linksNote && <p className="note">{project.linksNote}</p>}
 
       <h3>{ui.role}</h3>
-      {project.role.pending && <p className="badge">{ui.pending}</p>}
       <p>{project.role.text}</p>
       {project.role.items && (
         <ul>
@@ -63,6 +83,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
         </ul>
       )}
+      {project.roleNote && <p className="note">{project.roleNote}</p>}
 
       <h3>{ui.facts}</h3>
       <ul>
