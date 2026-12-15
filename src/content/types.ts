@@ -50,6 +50,8 @@ export interface Content {
     repo: string;
     demo: string;
     notFound: string;
+    menuOpen: string;
+    menuClose: string;
     portraitAlt: string;
   };
   extras: {

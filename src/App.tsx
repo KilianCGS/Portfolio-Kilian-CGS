@@ -47,16 +47,14 @@ export function App() {
   useEffect(() => {
     if (!section && lastSection.current) {
       const fallback = document.querySelector<HTMLElement>(`[data-section="${lastSection.current}"]`);
-      (opener.current?.isConnected ? opener.current : fallback)?.focus();
+      const usable = opener.current?.isConnected && opener.current.getClientRects().length > 0;
+      (usable ? opener.current : fallback)?.focus();
     }
     lastSection.current = section;
   }, [section]);
 
   return (
     <>
-      <a className="skip" href="#nav">
-        {content.ui.skip}
-      </a>
       <TopBar current={first} />
       <Room />
       {section && (

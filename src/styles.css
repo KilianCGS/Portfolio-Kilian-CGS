@@ -40,7 +40,7 @@ a { color: var(--amber); }
 .scene { position: absolute; inset: 0; }
 .room-image { display: block; width: 100%; height: 100%; }
 /* Solo composición móvil */
-.chip-icon, .chip-label, .play-heading, .sound-badge.on-chip { display: none; }
+.chip-icon, .chip-label, .play-heading, .sound-badge.on-chip, .menu-toggle, .menu-backdrop { display: none; }
 .effects { position: absolute; inset: 0; pointer-events: none; }
 .darkness { position: absolute; inset: 0; background: rgb(8 6 28 / 0.55); opacity: 0; transition: opacity 0.4s; }
 .lights-off .darkness { opacity: 1; }
@@ -103,17 +103,32 @@ a { color: var(--amber); }
 
 /* Vertical: tarjetas grandes recortadas de la misma habitación */
 @media (max-aspect-ratio: 6/5) {
-  .topbar { justify-content: center; text-align: center; padding: 6px 2px; }
-  .topbar > .lang { position: absolute; top: 2px; right: 2px; }
-  .lang button { min-width: 44px; padding: 0; }
-  .identity { padding: 0 96px 0 6px; }
-  .identity strong { font-size: 0.9rem; }
-  .identity span { font-size: 0.72rem; }
-  @media (max-width: 345px) { .identity span { font-size: 0.64rem; } .identity { padding-right: 92px; } }
-  .topbar a { padding: 0; font-size: 0.72rem; }
-  .topbar ul { gap: 2px; flex-wrap: nowrap; }
-  /* Tabletas en vertical: barra en una fila, con el idioma en su sitio */
-  @media (min-width: 700px) { .topbar { flex-wrap: nowrap; gap: 8px; justify-content: space-between; text-align: left; padding: 6px 12px; } .topbar > .lang { position: static; } .identity { padding: 0; } .topbar a { font-size: 0.8rem; padding: 0 6px; } }
+  /* Cabecera móvil: nombre y título a la izquierda, selector de idioma y botón de menú a la derecha */
+  .topbar { z-index: 20; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 4px; padding: 6px 8px 6px 12px; text-align: left; }
+  .identity { order: 1; flex: 1 1 auto; min-width: 0; padding: 0 8px 0 0; line-height: 1.3; }
+  .identity strong { font-size: 0.92rem; }
+  .identity span { margin-top: 1px; font-size: 0.72rem; }
+  @media (max-width: 360px) { .identity strong { font-size: 0.85rem; } .identity span { font-size: 0.66rem; } }
+  .topbar > .lang { order: 2; position: static; flex: none; }
+  .lang button { min-width: 40px; padding: 0; }
+  .menu-toggle { order: 3; flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; color: var(--cream); background: rgb(11 8 16 / 0.6); border: 2px solid var(--wood); border-radius: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-toggle:hover, .menu-toggle[aria-expanded='true'] { color: var(--amber); border-color: var(--amber); }
+  .menu-toggle:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .menu-toggle:active { transform: translateY(2px); }
+
+  /* Menú desplegable con el estilo pixel art del portfolio */
+  .topbar nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 22; background: var(--ink); border-bottom: 3px solid var(--wood); box-shadow: 0 6px 0 rgb(0 0 0 / 0.5), 0 22px 32px rgb(0 0 0 / 0.55); }
+  .topbar.menu-open nav { display: block; animation: menu-drop 0.14s ease-out; }
+  @keyframes menu-drop { from { opacity: 0; transform: translateY(-6px); } }
+  .topbar nav ul { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 0; padding: 6px 14px 10px; }
+  .topbar nav a { justify-content: flex-start; min-height: 54px; padding: 0 10px; font-size: 1.02rem; border: 0; border-bottom: 2px dotted rgb(138 86 56 / 0.65); -webkit-tap-highlight-color: transparent; }
+  .topbar nav li:last-child a { border-bottom: 0; }
+  .topbar nav a::before { content: ''; flex: none; width: 8px; height: 8px; margin-right: 14px; background: var(--wood); box-shadow: 2px 2px 0 rgb(0 0 0 / 0.5); }
+  .topbar nav a:hover, .topbar nav a:active, .topbar nav a:focus-visible { color: var(--amber); background: rgb(242 180 90 / 0.1); }
+  .topbar nav a:hover::before, .topbar nav a:active::before, .topbar nav a[aria-current]::before { background: var(--amber); }
+  .topbar nav a[aria-current] { color: var(--amber); }
+  .topbar nav a:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 21; background: rgb(8 5 12 / 0.6); }
   .viewport { display: block; overflow-y: auto; }
 
   /* La habitación entera como cabecera, a todo el ancho y enmarcada como una escena de juego */
