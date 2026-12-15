@@ -192,3 +192,20 @@ a { color: var(--amber); }
 .success { margin: 0; padding: 10px 12px; color: var(--ink); background: var(--cream); border: 3px solid var(--amber); }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .button:disabled { opacity: 0.6; cursor: progress; }
+
+/* Reproductor discreto: empieza en silencio y vive fuera de los paneles */
+.music { position: fixed; left: 12px; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 2px 8px 2px 2px; background: rgb(27 18 32 / 0.9); border: 2px solid var(--wood); }
+.music:focus-within, .music:hover { border-color: var(--amber); }
+.music-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--cream); background: none; border: 0; cursor: pointer; }
+.music-button:hover { color: var(--amber); }
+.music-button[aria-pressed='true'] { color: var(--muted); }
+.music-volume { width: 84px; height: 44px; margin: 0 4px; accent-color: var(--amber); background: none; cursor: pointer; }
+.music-credit { display: grid; place-items: center; width: 28px; height: 44px; }
+.music-bars { display: flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; }
+.music-bars i { flex: 1; height: 30%; background: var(--muted); }
+.is-playing .music-bars i { background: var(--amber); animation: bars 0.9s steps(4) infinite; }
+.is-playing .music-bars i:nth-child(2) { animation-delay: -0.3s; }
+.is-playing .music-bars i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes bars { 50% { height: 100%; } }
+@media (max-aspect-ratio: 6/5) { .stage { padding-bottom: 76px; } }
+@media (max-height: 500px) { .music { bottom: 4px; } }

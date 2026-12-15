@@ -78,6 +78,15 @@ export interface Content {
     download: string;
     unavailable: string;
   };
+  music: {
+    label: string;
+    play: string;
+    pause: string;
+    mute: string;
+    unmute: string;
+    volume: string;
+    credit: string;
+  };
   contact: {
     intro: string;
     github: { label: string; url: string };

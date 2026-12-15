@@ -191,6 +191,15 @@ export const en: Content = {
     download: 'Download',
     unavailable: 'Not available yet',
   },
+  music: {
+    label: 'Ambient music',
+    play: 'Play music',
+    pause: 'Pause music',
+    mute: 'Mute',
+    unmute: 'Unmute',
+    volume: 'Volume',
+    credit: 'Music: "Chill lofi inspired" by omfgdude (CC0)',
+  },
   contact: {
     intro: 'Reach me whichever way is easiest for you.',
     github: { label: 'GitHub · KilianCGS', url: 'https://github.com/KilianCGS' },
