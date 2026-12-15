@@ -108,7 +108,7 @@ function placeLabels(viewport: HTMLElement) {
 
 export function Room() {
   const content = useContent();
-  const { status, toggleSound } = useMusic();
+  const { status, toggleSound, needsGesture } = useMusic();
   const soundCaption = useSoundCaption();
   // Posición del icono: sobre la zona pulsable en escritorio y sobre el recorte en la tarjeta móvil.
   const [hx, hy, hw, hh] = objects.headphones.area;
@@ -251,11 +251,11 @@ export function Room() {
           type="button"
           role="switch"
           aria-checked={status === 'on'}
-          className="hotspot hotspot-headphones"
+          className={`hotspot hotspot-headphones${needsGesture ? ' is-hint' : ''}`}
           data-label={labelSide.headphones}
           data-music-control
           style={place(objects.headphones.area)}
-          aria-label={content.music.switchLabel}
+          aria-label={needsGesture ? `${content.music.switchLabel}: ${soundCaption}` : content.music.switchLabel}
           onClick={toggleSound}
         >
           <Crop id="headphones">

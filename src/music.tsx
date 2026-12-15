@@ -34,6 +34,8 @@ export type SoundStatus = 'on' | 'off' | 'waiting' | 'error';
 interface MusicValue {
   status: SoundStatus;
   playing: boolean;
+  /** El navegador ha bloqueado el arranque automático y se espera un gesto; con silencio o pausa elegidos, nunca. */
+  needsGesture: boolean;
   volume: number;
   setVolume: (volume: number) => void;
   /** Activa el sonido o lo silencia, sin reiniciar la canción. Es lo único que hace el botón de los auriculares. */
@@ -55,6 +57,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   preferenceRef.current = preference;
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   const save = useCallback((next: Preference) => {
     preferenceRef.current = next;
@@ -78,10 +81,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     try {
       await element.play();
       setFailed(false);
+      setBlocked(false);
       return true;
     } catch (error) {
       const name = (error as DOMException).name;
       // NotAllowedError: el navegador exige un gesto del visitante. AbortError: una carga o pausa interrumpió la orden.
+      if (name === 'NotAllowedError') setBlocked(true);
       if (name !== 'NotAllowedError' && name !== 'AbortError') {
         console.warn('No se pudo reproducir la música:', error);
         setFailed(true);
@@ -134,6 +139,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     return {
       status,
       playing,
+      needsGesture: blocked && !playing && !preference.muted && !preference.paused && !failed,
       volume: preference.volume,
       setVolume: (volume) => save({ ...preferenceRef.current, volume, muted: false }),
       toggleSound: () => {
@@ -159,7 +165,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         }
       },
     };
-  }, [failed, playing, preference, save, start]);
+  }, [blocked, failed, playing, preference, save, start]);
 
   return (
     <MusicContext.Provider value={value}>

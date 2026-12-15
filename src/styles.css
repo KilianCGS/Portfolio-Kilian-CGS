@@ -116,6 +116,7 @@ a { color: var(--amber); }
   .crop { display: block; width: 100%; }
   .hotspot .label, .extra .label { position: static; transform: none; opacity: 1; border: 0; padding: 4px 2px; font-size: 0.85rem; align-self: center; text-shadow: none; white-space: normal; text-align: center; line-height: 1.2; background: none; box-shadow: none; border-radius: 0; letter-spacing: 0; }
   .extra { grid-column: span 3; }
+  .stage .hotspot-headphones.is-hint .label { opacity: 1; font-size: 0.85rem; }
   .lights-off .crop { filter: brightness(0.55); }
   .hotspot-headphones .sound-badge.on-room { display: none; }
   .hotspot-headphones .sound-badge.on-card { display: grid; width: 32px; height: 32px; }
@@ -217,6 +218,14 @@ a { color: var(--amber); }
 .hotspot-headphones:hover .sound-badge, .hotspot-headphones:focus-visible .sound-badge { transform: translate(-50%, -50%) scale(1.12); border-color: var(--cream); color: var(--cream); }
 .sound-badge.is-off, .sound-badge.is-error { color: #ffb4a8; border-color: #ff8a7a; }
 .sound-badge.is-waiting { border-style: dashed; }
+/* Aviso discreto mientras el navegador espera un gesto: el icono late suavemente y la etiqueta invita a activar el sonido.
+   Desaparece en cuanto suena y no se muestra si el visitante eligió silencio o pausa. */
+.hotspot-headphones.is-hint .label { opacity: 0.94; font-size: clamp(0.8rem, 1.2cqw, 1rem); }
+.hotspot-headphones.is-hint .sound-badge { animation: sound-hint 2.2s ease-in-out infinite; }
+@keyframes sound-hint {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 2px 8px rgb(0 0 0 / 0.55), 0 0 0 0 rgb(242 180 90 / 0.5); }
+  50% { transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 2px 8px rgb(0 0 0 / 0.55), 0 0 0 7px rgb(242 180 90 / 0); }
+}
 .hotspot-headphones:focus-visible { outline: none; }
 @media (max-aspect-ratio: 6/5) { .stage { padding-bottom: 76px; } }
 @media (max-height: 500px) { .music { bottom: 4px; } }
