@@ -102,11 +102,10 @@ export function Room() {
             <span className="label">{extras[who]}</span>
           </button>
         ))}
-
-        <p className="toast" role="status">
-          {reaction && <span key={reaction.id}>{reaction.who === 'mug' ? extras.mugReaction : extras.figureReaction}</span>}
-        </p>
       </section>
+      <p className="toast" role="status">
+        {reaction && <span key={reaction.id}>{reaction.who === 'mug' ? extras.mugReaction : extras.figureReaction}</span>}
+      </p>
     </main>
   );
 }
