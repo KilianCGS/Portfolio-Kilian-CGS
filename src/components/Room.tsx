@@ -5,8 +5,7 @@ import { navigate } from '../router';
 import { image, labelSide, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
 
 const links: { section: Section; id: ObjectId }[] = [
-  { section: 'proyectos', id: 'computer' },
-  { section: 'contacto', id: 'window' },
+  { section: 'proyectos', id: 'monitorLeft' },
   { section: 'trayectoria', id: 'board' },
   { section: 'sobre-mi', id: 'notebook' },
   { section: 'cv', id: 'drawer' },
@@ -37,8 +36,15 @@ function Glow({ id }: { id: ObjectId }) {
   );
 }
 
+/** Lo que se dibuja encima de la ilustración en cada monitor; en la composición móvil también va dentro de su recorte. */
+const overlays: Partial<Record<ObjectId, { src: string; area: Rect; skew?: [number, number] }>> = {
+  monitorLeft: monitorPortrait,
+  monitorRight: screen,
+};
+
 function Crop({ id }: { id: ObjectId }) {
   const [x, y, width, height] = objects[id].crop;
+  const overlay = overlays[id];
   return (
     <span
       className="crop"
@@ -49,7 +55,22 @@ function Crop({ id }: { id: ObjectId }) {
         backgroundSize: `${(image.width / width) * 100}% auto`,
         backgroundPosition: `${percent(x, image.width - width)} ${percent(y, image.height - height)}`,
       }}
-    />
+    >
+      {overlay && (
+        <img
+          className="crop-overlay"
+          src={overlay.src}
+          alt=""
+          style={{
+            left: `${((overlay.area[0] - x) / width) * 100}%`,
+            top: `${((overlay.area[1] - y) / height) * 100}%`,
+            width: `${(overlay.area[2] / width) * 100}%`,
+            height: `${(overlay.area[3] / height) * 100}%`,
+            transform: overlay.skew ? `matrix(1, ${overlay.skew[0]}, ${overlay.skew[1]}, 1, 0, 0)` : undefined,
+          }}
+        />
+      )}
+    </span>
   );
 }
 
@@ -100,6 +121,27 @@ export function Room() {
   // Cada número nuevo reinicia el aviso de la taza.
   const [reaction, setReaction] = useState(0);
   const { extras } = content;
+  const linkButton = ({ section, id }: { section: Section; id: ObjectId }) => (
+    <button
+      key={section}
+      type="button"
+      className={`hotspot hotspot-${id}`}
+      style={place(objects[id].area)}
+      data-section={section}
+      data-label={labelSide[id]}
+      aria-haspopup="dialog"
+      onClick={() => navigate(`/${section}`)}
+    >
+      <Crop id={id} />
+      <Glow id={id} />
+      <span className="label">
+        {id === 'monitorLeft' && <span className="visually-hidden">{extras.monitorLeftHint}: </span>}
+        {content.nav[section]}
+      </span>
+    </button>
+  );
+
+
 
   useEffect(() => {
     if (!reaction) return;
@@ -132,22 +174,43 @@ export function Room() {
           ))}
         </div>
 
-        {links.map(({ section, id }) => (
-          <button
-            key={section}
-            type="button"
-            className={`hotspot hotspot-${id}`}
-            style={place(objects[id].area)}
-            data-section={section}
-            data-label={labelSide[id]}
-            aria-haspopup="dialog"
-            onClick={() => navigate(`/${section}`)}
-          >
-            <Crop id={id} />
-            <Glow id={id} />
-            <span className="label">{content.nav[section]}</span>
-          </button>
-        ))}
+        {linkButton(links[0])}
+
+        <button
+          type="button"
+          className="hotspot hotspot-monitorRight"
+          data-label={labelSide.monitorRight}
+          style={place(objects.monitorRight.area)}
+          aria-haspopup="dialog"
+          onClick={() => navigate('/proyectos/unusual-plague')}
+        >
+          <Crop id="monitorRight" />
+          <Glow id="monitorRight" />
+          <span className="label">
+            <span className="visually-hidden">{extras.monitorRightHint}: </span>
+            {extras.monitorRight}
+          </span>
+        </button>
+
+        {links.slice(1).map(linkButton)}
+
+
+        <button
+          type="button"
+          className="hotspot extra hotspot-figure"
+          data-section="contacto"
+          data-label={labelSide.figure}
+          style={place(objects.figure.area)}
+          aria-haspopup="dialog"
+          onClick={() => navigate('/contacto')}
+        >
+          <Crop id="figure" />
+          <Glow id="figure" />
+          <span className="label">
+            <span className="visually-hidden">{extras.figureHint}: </span>
+            {content.nav.contacto}
+          </span>
+        </button>
 
         <button
           type="button"
@@ -162,18 +225,13 @@ export function Room() {
           <span className="label">{extras.lamp}</span>
         </button>
 
-        <button type="button" className="hotspot extra hotspot-figure"
-          data-label={labelSide.figure} style={place(objects.figure.area)} onClick={() => navigate('/proyectos/unusual-plague')}>
-          <Crop id="figure" />
-          <Glow id="figure" />
-          <span className="label">
-            <span className="visually-hidden">{extras.figureHint}: </span>
-            {extras.figure}
-          </span>
-        </button>
-
-        <button type="button" className="hotspot extra hotspot-mug"
-          data-label={labelSide.mug} style={place(objects.mug.area)} onClick={() => setReaction(Date.now())}>
+        <button
+          type="button"
+          className="hotspot extra hotspot-mug"
+          data-label={labelSide.mug}
+          style={place(objects.mug.area)}
+          onClick={() => setReaction(Date.now())}
+        >
           <Crop id="mug" />
           <Glow id="mug" />
           <span className="label">{extras.mug}</span>

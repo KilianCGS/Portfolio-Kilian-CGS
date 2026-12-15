@@ -35,8 +35,10 @@ export const es: Content = {
   extras: {
     mug: 'Taza',
     mugReaction: 'El café sigue caliente.',
-    figure: 'Unusual Plague',
-    figureHint: 'Figurita del médico de la peste, abre el proyecto',
+    figureHint: 'Figurita del médico de la peste, abre Contacto',
+    monitorLeftHint: 'Monitor izquierdo, abre Proyectos',
+    monitorRight: 'Unusual Plague',
+    monitorRightHint: 'Monitor derecho, abre la ficha de Unusual Plague',
     lamp: 'Luz',
   },
   projects: [

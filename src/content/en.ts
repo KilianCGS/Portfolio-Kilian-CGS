@@ -35,8 +35,10 @@ export const en: Content = {
   extras: {
     mug: 'Mug',
     mugReaction: 'The coffee is still hot.',
-    figure: 'Unusual Plague',
-    figureHint: 'Plague doctor figurine, opens the project',
+    figureHint: 'Plague doctor figurine, opens Contact',
+    monitorLeftHint: 'Left monitor, opens Projects',
+    monitorRight: 'Unusual Plague',
+    monitorRightHint: 'Right monitor, opens the Unusual Plague page',
     lamp: 'Light',
   },
   projects: [

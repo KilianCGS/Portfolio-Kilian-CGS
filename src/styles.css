@@ -51,15 +51,16 @@ a { color: var(--amber); }
 .hotspot:focus-visible { outline: none; }
 .glow { position: absolute; max-width: none; pointer-events: none; opacity: 0; transition: opacity 0.18s; }
 .hotspot:hover .glow, .hotspot:focus-visible .glow { opacity: 1; }
-.crop { display: none; }
+.crop { display: none; position: relative; overflow: hidden; }
+.crop-overlay { position: absolute; max-width: none; transform-origin: 0 0; }
 .label { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 2; white-space: nowrap; pointer-events: none; opacity: 0; color: var(--cream); font: 700 clamp(0.75rem, 1.2cqw, 1.05rem) var(--pixel); text-shadow: 2px 0 var(--ink), -2px 0 var(--ink), 0 2px var(--ink), 0 -2px var(--ink), 2px 2px var(--ink), -2px -2px var(--ink), 2px -2px var(--ink), -2px 2px var(--ink); }
 .hotspot:hover .label, .hotspot:focus-visible .label { opacity: 1; }
-.hotspot-computer .label, .hotspot-lamp .label, .hotspot-figure .label { top: auto; bottom: calc(100% + 6px); }
+.hotspot-lamp .label, .hotspot-figure .label { top: auto; bottom: calc(100% + 6px); }
 .hotspot-drawer .label { top: 42%; }
 
 /* Captura real dentro del monitor derecho */
 .screen { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); object-fit: cover; transform-origin: 0 0; pointer-events: none; opacity: 0; }
-.stage:has(.hotspot-computer:is(:hover, :focus-visible)) .screen { opacity: 1; }
+.stage:has(.hotspot-monitorRight:is(:hover, :focus-visible)) .screen { opacity: 1; }
 
 /* Sin ratón no hay hover: las etiquetas se ven siempre. */
 @media (hover: none) { .hotspot .label { opacity: 1; } }
@@ -114,8 +115,7 @@ a { color: var(--amber); }
   .hotspot:focus-visible { outline: 3px solid var(--amber); }
   .crop { display: block; width: 100%; }
   .hotspot .label, .extra .label { position: static; transform: none; opacity: 1; border: 0; padding: 4px 2px; font-size: 0.85rem; align-self: center; text-shadow: none; white-space: normal; text-align: center; line-height: 1.2; }
-  .hotspot-computer { grid-column: 1 / -1; }
-  .extra { grid-column: span 2; }
+  .extra { grid-column: span 3; }
   .lights-off .crop { filter: brightness(0.55); }
   .toast { position: fixed; top: auto; bottom: 12px; }
   .panel { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-width: 0; }

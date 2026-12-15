@@ -52,7 +52,15 @@ export interface Content {
     notFound: string;
     portraitAlt: string;
   };
-  extras: { mug: string; mugReaction: string; figure: string; figureHint: string; lamp: string };
+  extras: {
+    mug: string;
+    mugReaction: string;
+    figureHint: string;
+    monitorLeftHint: string;
+    monitorRight: string;
+    monitorRightHint: string;
+    lamp: string;
+  };
   projects: Project[];
   timeline: {
     intro: string;

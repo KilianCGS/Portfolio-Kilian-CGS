@@ -1,8 +1,8 @@
 // Generado por scripts/glow.py. No editar a mano.
 export const shapes = {
-  window: { box: [134, 37, 412, 436], glow: [119, 22, 446, 468] },
   board: { box: [1160, 110, 425, 287], glow: [1142, 95, 458, 319] },
-  computer: { box: [746, 282, 388, 201], glow: [727, 266, 425, 234] },
+  monitorLeft: { box: [746, 282, 209, 148], glow: [728, 264, 238, 180] },
+  monitorRight: { box: [938, 302, 196, 147], glow: [925, 286, 229, 178] },
   notebook: { box: [1167, 502, 117, 58], glow: [1148, 482, 154, 94] },
   drawer: { box: [1332, 462, 291, 333], glow: [1320, 450, 317, 359] },
   figure: { box: [954, 80, 88, 115], glow: [935, 61, 125, 149] },

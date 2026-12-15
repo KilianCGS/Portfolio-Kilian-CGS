@@ -15,8 +15,8 @@ export const monitorPortrait = { src: '/images/monitor-portrait.png', area: [755
 
 /** area: zona pulsable. glow: silueta luminosa. crop: recorte que se muestra en móvil. */
 const crops: Record<ObjectId, Rect> = {
-  computer: [690, 260, 480, 240],
-  window: [135, 95, 420, 315],
+  monitorLeft: [728, 268, 235, 176],
+  monitorRight: [922, 285, 235, 176],
   board: [1150, 95, 440, 330],
   notebook: [1130, 445, 192, 144],
   drawer: [1300, 520, 380, 285],
@@ -27,8 +27,8 @@ const crops: Record<ObjectId, Rect> = {
 
 /** Dónde prefiere ir la etiqueta de cada objeto; si no cabe, Room la recoloca dentro de la escena. */
 export const labelSide: Record<ObjectId, 'top' | 'bottom' | 'center'> = {
-  computer: 'bottom',
-  window: 'bottom',
+  monitorLeft: 'bottom',
+  monitorRight: 'bottom',
   board: 'bottom',
   notebook: 'bottom',
   drawer: 'center',
