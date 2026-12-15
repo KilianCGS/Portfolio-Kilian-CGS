@@ -173,3 +173,8 @@ a { color: var(--amber); }
   .identity span { display: none; }
   .topbar a, .lang button { min-height: 44px; }
 }
+
+/* CV */
+.cv-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cv-option { padding: 0 16px 12px; border: 2px solid var(--plum); background: var(--ink); }
+.cv-option h3 { margin-top: 14px; }

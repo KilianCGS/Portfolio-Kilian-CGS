@@ -77,10 +77,6 @@ export function About() {
   );
 }
 
-export function Cv() {
-  return null;
-}
-
 export function Contact() {
   const { contact } = useContent();
   return (

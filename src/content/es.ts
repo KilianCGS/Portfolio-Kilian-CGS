@@ -182,6 +182,15 @@ export const es: Content = {
     openToTitle: 'Abierto a oportunidades de',
     openTo: ['Frontend', 'Full stack', 'Desarrollo de videojuegos'],
   },
+  cv: {
+    intro: 'Mi CV completo, en español y en inglés.',
+    privacy: 'Es la versión pública: no incluye teléfono ni dirección.',
+    spanish: 'Español',
+    english: 'English',
+    view: 'Ver',
+    download: 'Descargar',
+    unavailable: 'Aún no disponible',
+  },
   contact: {
     intro: 'Escríbeme por donde te resulte más cómodo.',
     github: { label: 'GitHub · KilianCGS', url: 'https://github.com/KilianCGS' },

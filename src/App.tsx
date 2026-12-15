@@ -5,7 +5,8 @@ import { TopBar } from './components/TopBar';
 import { sections } from './content';
 import type { Section } from './content/types';
 import { ProjectDetail, ProjectList } from './panels/Projects';
-import { About, Contact, Cv, Timeline } from './panels/Sections';
+import { Cv } from './panels/Cv';
+import { About, Contact, Timeline } from './panels/Sections';
 import { useContent } from './i18n';
 import { usePath } from './router';
 

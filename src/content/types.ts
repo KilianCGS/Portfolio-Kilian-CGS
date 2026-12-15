@@ -69,6 +69,15 @@ export interface Content {
     openToTitle: string;
     openTo: string[];
   };
+  cv: {
+    intro: string;
+    privacy: string;
+    spanish: string;
+    english: string;
+    view: string;
+    download: string;
+    unavailable: string;
+  };
   contact: {
     intro: string;
     github: { label: string; url: string };
