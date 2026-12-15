@@ -30,6 +30,7 @@ export const es: Content = {
     repo: 'Ver repositorio',
     demo: 'Probar la demo',
     notFound: 'No encuentro ese proyecto.',
+    portraitAlt: 'Retrato de Kilian García Santana en pixel art, en un cuadro',
   },
   extras: {
     mug: 'Taza',

@@ -60,9 +60,10 @@ export function Timeline() {
 }
 
 export function About() {
-  const { about } = useContent();
+  const { about, ui } = useContent();
   return (
     <>
+      <img className="about-portrait" src="/images/portrait-frame.png" alt={ui.portraitAlt} width={74} height={112} />
       {about.paragraphs.map((paragraph, index) => (
         <p key={paragraph} className={index === 0 ? 'lead' : undefined}>
           {paragraph}

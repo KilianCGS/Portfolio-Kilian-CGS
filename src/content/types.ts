@@ -50,6 +50,7 @@ export interface Content {
     repo: string;
     demo: string;
     notFound: string;
+    portraitAlt: string;
   };
   extras: { mug: string; mugReaction: string; figure: string; figureHint: string; lamp: string };
   projects: Project[];
