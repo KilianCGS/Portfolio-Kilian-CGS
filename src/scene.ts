@@ -39,8 +39,19 @@ export const labelSide: Record<ObjectId, 'top' | 'bottom' | 'center'> = {
   headphones: 'bottom',
 };
 
+/** Centro de los auriculares en la ilustración (medido sobre sus píxeles): ahí va el icono de sonido. */
+export const soundBadgeCenter: [number, number] = [1268, 444];
+
+/**
+ * Zona pulsable propia de algunos objetos. La de los auriculares está centrada en el icono de sonido y es lo bastante
+ * grande para ser cómoda aunque el icono visible sea pequeño; así el icono queda en su centro exacto a cualquier tamaño.
+ */
+const areaOverride: Partial<Record<ObjectId, Rect>> = {
+  headphones: [soundBadgeCenter[0] - 52, soundBadgeCenter[1] - 46, 104, 92],
+};
+
 export const objects = Object.fromEntries(
-  (Object.keys(shapes) as ObjectId[]).map((id) => [id, { area: shapes[id].box as Rect, glow: shapes[id].glow as Rect, crop: crops[id] }]),
+  (Object.keys(shapes) as ObjectId[]).map((id) => [id, { area: areaOverride[id] ?? (shapes[id].box as Rect), glow: shapes[id].glow as Rect, crop: crops[id] }]),
 ) as Record<ObjectId, { area: Rect; glow: Rect; crop: Rect }>;
 
 /** Animaciones por fotogramas generadas con scripts/sprites.py. */

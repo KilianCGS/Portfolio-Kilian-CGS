@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
 import { useMusic } from '../music';
-import { SoundBadge } from './SoundBadge';
+import { SoundBadge, useSoundCaption } from './SoundBadge';
 import { navigate } from '../router';
-import { image, labelSide, monitorPortrait, objects, screen, sprites, type ObjectId, type Rect } from '../scene';
+import { image, labelSide, monitorPortrait, objects, screen, soundBadgeCenter, sprites, type ObjectId, type Rect } from '../scene';
 
 const links: { section: Section; id: ObjectId }[] = [
   { section: 'proyectos', id: 'monitorLeft' },
@@ -44,7 +44,7 @@ const overlays: Partial<Record<ObjectId, { src: string; area: Rect; skew?: [numb
   monitorRight: screen,
 };
 
-function Crop({ id }: { id: ObjectId }) {
+function Crop({ id, children }: { id: ObjectId; children?: ReactNode }) {
   const [x, y, width, height] = objects[id].crop;
   const overlay = overlays[id];
   return (
@@ -58,6 +58,7 @@ function Crop({ id }: { id: ObjectId }) {
         backgroundPosition: `${percent(x, image.width - width)} ${percent(y, image.height - height)}`,
       }}
     >
+      {children}
       {overlay && (
         <img
           className="crop-overlay"
@@ -108,6 +109,12 @@ function placeLabels(viewport: HTMLElement) {
 export function Room() {
   const content = useContent();
   const { status, toggleSound } = useMusic();
+  const soundCaption = useSoundCaption();
+  // Posición del icono: sobre la zona pulsable en escritorio y sobre el recorte en la tarjeta móvil.
+  const [hx, hy, hw, hh] = objects.headphones.area;
+  const [cx, cy, cw, ch] = objects.headphones.crop;
+  const badgeOnRoom = { left: percent(soundBadgeCenter[0] - hx, hw), top: percent(soundBadgeCenter[1] - hy, hh) };
+  const badgeOnCard = { left: percent(soundBadgeCenter[0] - cx, cw), top: percent(soundBadgeCenter[1] - cy, ch) };
   const viewport = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -245,14 +252,18 @@ export function Room() {
           role="switch"
           aria-checked={status === 'on'}
           className="hotspot hotspot-headphones"
+          data-label={labelSide.headphones}
           data-music-control
           style={place(objects.headphones.area)}
           aria-label={content.music.switchLabel}
           onClick={toggleSound}
         >
-          <Crop id="headphones" />
+          <Crop id="headphones">
+            <SoundBadge className="on-card" style={badgeOnCard} />
+          </Crop>
           <Glow id="headphones" />
-          <SoundBadge />
+          <SoundBadge className="on-room" style={badgeOnRoom} />
+          <span className="label">{soundCaption}</span>
         </button>
       </section>
       <p className="toast" role="status">
