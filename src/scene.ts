@@ -7,19 +7,19 @@ export const image = { src: '/images/portfolio-room.png', width: 1672, height: 9
 
 export type ObjectId = keyof typeof shapes;
 
-/** Pantalla del monitor derecho, donde se muestra la captura de Unusual Plague. */
-export const screen = { src: '/images/screens/unusual-plague.jpg', area: [923, 405, 167, 96] as Rect };
+/** Pantalla del monitor derecho (en perspectiva): esquina superior izquierda, tamaño e inclinación. */
+export const screen = { src: '/images/screens/unusual-plague.jpg', area: [956, 316, 168, 100] as Rect, skew: [15 / 168, -2 / 100] as [number, number] };
 
 /** area: zona pulsable. glow: silueta luminosa. crop: recorte que se muestra en móvil. */
 const crops: Record<ObjectId, Rect> = {
-  computer: [672, 360, 480, 240],
-  window: [30, 150, 420, 315],
-  board: [1137, 135, 440, 330],
-  notebook: [1108, 494, 192, 144],
-  drawer: [1316, 520, 352, 264],
-  lamp: [582, 372, 180, 180],
-  figure: [956, 180, 114, 114],
-  mug: [1070, 478, 112, 112],
+  computer: [690, 260, 480, 240],
+  window: [135, 95, 420, 315],
+  board: [1150, 95, 440, 330],
+  notebook: [1130, 445, 192, 144],
+  drawer: [1300, 520, 380, 285],
+  lamp: [570, 265, 200, 200],
+  figure: [945, 70, 130, 130],
+  mug: [1095, 400, 120, 120],
 };
 
 export const objects = Object.fromEntries(
@@ -28,7 +28,7 @@ export const objects = Object.fromEntries(
 
 /** Animaciones por fotogramas generadas con scripts/sprites.py. */
 export const sprites: { id: 'lamp' | 'moon' | 'steam'; area: Rect; frames: number; seconds: number }[] = [
-  { id: 'lamp', area: [624, 396, 141, 111], frames: 6, seconds: 2.4 },
-  { id: 'moon', area: [150, 198, 84, 120], frames: 6, seconds: 4.8 },
-  { id: 'steam', area: [1095, 447, 54, 63], frames: 10, seconds: 2.5 },
+  { id: 'lamp', area: [640, 300, 111, 132], frames: 6, seconds: 2.4 },
+  { id: 'moon', area: [252, 135, 96, 120], frames: 6, seconds: 4.8 },
+  { id: 'steam', area: [1112, 386, 54, 69], frames: 10, seconds: 2.5 },
 ];

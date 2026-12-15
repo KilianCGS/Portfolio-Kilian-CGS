@@ -30,21 +30,21 @@ def checker(x, y):
     return (int(x // PIXEL) + int(y // PIXEL)) % 2 == 0
 
 
-# Lámpara: resplandor escalonado bajo la pantalla, sin pisar la silla.
+# Lámpara: resplandor escalonado bajo la pantalla, sin pisar la silla ni el monitor.
 chair = Image.new('1', (1672, 941), 0)
-ImageDraw.Draw(chair).polygon([(652, 600), (660, 500), (680, 480), (730, 473), (762, 484), (778, 530), (800, 600)], fill=1)
+ImageDraw.Draw(chair).polygon([(660, 480), (661, 410), (672, 388), (700, 382), (740, 382), (758, 392), (770, 480)], fill=1)
 
 
 def lamp(x, y, frame):
-    if chair.getpixel((int(x), int(y))):
+    if x >= 748 or chair.getpixel((int(x), int(y))):
         return None
     swell = [0.94, 1.0, 1.05, 1.0, 0.97, 1.03][frame]
     # El foco de la bombilla
-    if ((x - 692) / (21 * swell)) ** 2 + ((y - 411 + (x - 692) * 0.2) / (8 * swell)) ** 2 <= 1:
+    if ((x - 697) / (13 * swell)) ** 2 + ((y - 302) / (9 * swell)) ** 2 <= 1:
         return (255, 236, 180, [50, 80, 105, 70, 55, 90][frame])
-    if y < 424 + (692 - x) * 0.2:
+    if y < 324:
         return None
-    d = ((x - 694) / (58 * swell)) ** 2 + ((y - 456) / (48 * swell)) ** 2
+    d = ((x - 692) / (60 * swell)) ** 2 + ((y - 350) / (46 * swell)) ** 2
     if d <= 0.35:
         return (255, 170, 60, 34)
     if d <= 0.7 or (d <= 0.9 and checker(x, y)):
@@ -56,13 +56,13 @@ def lamp(x, y, frame):
 
 # Luna: halo de anillos tramados que respira, recortado al cristal.
 def moon(x, y, frame):
-    if not (150 <= x <= 232 and 198 <= y <= 318):
+    if not (256 <= x <= 343 and 138 <= y <= 250):
         return None
-    d = math.hypot(x - 196, y - 240)
-    reach = [30, 33, 36, 39, 36, 33][frame]
-    if 26 <= d < 30:
+    d = math.hypot(x - 300, y - 180)
+    reach = [32, 35, 38, 41, 38, 35][frame]
+    if 27 <= d < 32:
         return (214, 228, 255, 80)
-    if 30 <= d < reach and checker(x, y):
+    if 32 <= d < reach and checker(x, y):
         return (170, 196, 255, 70)
     if reach <= d < reach + 6 and int(x // PIXEL) % 2 == 0 and int(y // PIXEL) % 2 == 0:
         return (150, 180, 255, 55)
@@ -74,12 +74,12 @@ STEAM_FRAMES = 10
 
 
 def steam(x, y, frame):
-    for offset, base_x, swing in ((0.0, 1118, 6.5), (0.5, 1127, -6.0)):
+    for offset, base_x, swing in ((0.0, 1136, 6.5), (0.5, 1145, -6.0)):
         life = (frame / STEAM_FRAMES + offset) % 1
-        head = 500 - life * 40
+        head = 443 - life * 40
         length = 30
         along = (y - head) / length
-        if not (0 <= along <= 1 and y <= 510):
+        if not (0 <= along <= 1 and y <= 453):
             continue
         # La curva viaja hacia arriba con la voluta.
         centre = base_x + swing * math.sin((y / 7.5) + life * math.tau + offset * 4) * (0.45 + 0.55 * (1 - along))
@@ -96,6 +96,6 @@ def steam(x, y, frame):
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    strip('lamp', (624, 396, 141, 111), 6, lamp)
-    strip('moon', (150, 198, 84, 120), 6, moon)
-    strip('steam', (1095, 447, 54, 63), STEAM_FRAMES, steam)
+    strip('lamp', (640, 300, 111, 132), 6, lamp)
+    strip('moon', (252, 135, 96, 120), 6, moon)
+    strip('steam', (1112, 386, 54, 69), STEAM_FRAMES, steam)

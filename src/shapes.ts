@@ -1,13 +1,13 @@
 // Generado por scripts/glow.py. No editar a mano.
 export const shapes = {
-  window: { box: [20, 112, 422, 468], glow: [8, 100, 447, 492] },
-  board: { box: [1136, 173, 443, 233], glow: [1124, 161, 468, 258] },
-  computer: { box: [729, 397, 368, 112], glow: [717, 385, 393, 138] },
-  notebook: { box: [1152, 546, 101, 39], glow: [1140, 534, 126, 63] },
-  drawer: { box: [1346, 547, 290, 247], glow: [1334, 535, 315, 273] },
-  figure: { box: [981, 193, 65, 87], glow: [969, 181, 90, 111] },
-  lamp: { box: [600, 375, 126, 177], glow: [588, 363, 150, 201] },
-  mug: { box: [1089, 512, 69, 58], glow: [1077, 500, 93, 84] },
+  window: { box: [139, 42, 406, 428], glow: [127, 30, 432, 453] },
+  board: { box: [1162, 115, 418, 279], glow: [1150, 103, 444, 303] },
+  computer: { box: [747, 286, 385, 194], glow: [735, 274, 411, 219] },
+  notebook: { box: [1168, 502, 114, 54], glow: [1156, 490, 138, 78] },
+  drawer: { box: [1340, 525, 277, 264], glow: [1328, 513, 303, 288] },
+  figure: { box: [955, 81, 85, 109], glow: [943, 69, 111, 135] },
+  lamp: { box: [582, 258, 156, 207], glow: [570, 246, 180, 231] },
+  mug: { box: [1105, 452, 74, 71], glow: [1093, 440, 99, 96] },
 } satisfies Record<string, { box: Rect; glow: Rect }>;
 
 type Rect = [number, number, number, number];
