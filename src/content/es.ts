@@ -190,12 +190,16 @@ export const es: Content = {
   },
   cv: {
     intro: 'Mi CV completo, en español y en inglés.',
-    privacy: 'Es la versión pública: no incluye teléfono ni dirección.',
+    privacy: 'Es la versión pública: no incluye teléfono, correo ni dirección.',
     spanish: 'Español',
     english: 'English',
     view: 'Ver',
     download: 'Descargar',
     unavailable: 'Aún no disponible',
+    previewAlt: {
+      es: 'Vista previa del CV en español, con perfil, experiencia, proyectos y competencias.',
+      en: 'Vista previa del CV en inglés, con perfil, experiencia, proyectos y competencias.',
+    },
   },
   music: {
     label: 'Música ambiental',

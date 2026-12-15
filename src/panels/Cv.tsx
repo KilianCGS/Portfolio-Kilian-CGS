@@ -22,14 +22,21 @@ export function Cv() {
             <li key={lang} className="cv-option">
               <h3 lang={lang}>{label}</h3>
               {url ? (
-                <p className="actions">
-                  <a className="button primary" href={url} target="_blank" rel="noreferrer" lang={lang === 'es' ? 'es' : 'en'}>
-                    {cv.view} ↗
+                <>
+                  <a className="cv-preview" href={url} target="_blank" rel="noreferrer" tabIndex={-1}>
+                    <img src={`/images/cv/cv-${lang}.jpg`} alt={cv.previewAlt[lang]} loading="lazy" />
                   </a>
-                  <a className="button" href={url} download={`Kilian-Garcia-Santana-CV-${lang.toUpperCase()}.pdf`}>
-                    {cv.download}
-                  </a>
-                </p>
+                  <p className="actions">
+                    <a className="button primary" href={url} target="_blank" rel="noreferrer">
+                      {cv.view} ↗
+                      <span className="visually-hidden"> ({label})</span>
+                    </a>
+                    <a className="button" href={url} download={`Kilian-Garcia-Santana-CV-${lang.toUpperCase()}.pdf`}>
+                      {cv.download}
+                      <span className="visually-hidden"> ({label})</span>
+                    </a>
+                  </p>
+                </>
               ) : (
                 <p className="note">{cv.unavailable}</p>
               )}

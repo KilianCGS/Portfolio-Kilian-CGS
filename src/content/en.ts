@@ -190,12 +190,16 @@ export const en: Content = {
   },
   cv: {
     intro: 'My full CV, in Spanish and English.',
-    privacy: 'This is the public version: it does not include a phone number or home address.',
+    privacy: 'This is the public version: it does not include a phone number, email or home address.',
     spanish: 'Español',
     english: 'English',
     view: 'View',
     download: 'Download',
     unavailable: 'Not available yet',
+    previewAlt: {
+      es: 'Preview of the CV in Spanish, with profile, experience, projects and skills.',
+      en: 'Preview of the CV in English, with profile, experience, projects and skills.',
+    },
   },
   music: {
     label: 'Ambient music',

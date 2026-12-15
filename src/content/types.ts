@@ -79,6 +79,7 @@ export interface Content {
     view: string;
     download: string;
     unavailable: string;
+    previewAlt: { es: string; en: string };
   };
   music: {
     label: string;
