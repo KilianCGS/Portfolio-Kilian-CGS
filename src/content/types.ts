@@ -92,6 +92,24 @@ export interface Content {
     unavailable: string;
     previewAlt: { es: string; en: string };
   };
+  raven: {
+    name: string;
+    /** Etiqueta del cuervo en la habitación. */
+    label: string;
+    hint: string;
+    greeting: string;
+    notice: string;
+    suggestionsTitle: string;
+    suggestions: string[];
+    inputLabel: string;
+    placeholder: string;
+    send: string;
+    thinking: string;
+    you: string;
+    sourcesTitle: string;
+    provisional: string;
+    historyLabel: string;
+  };
   play: { title: string; subtitle: string; light: string; coffee: string; sound: string };
   music: {
     label: string;

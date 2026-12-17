@@ -77,6 +77,14 @@ a { color: var(--amber); }
 .toast { position: absolute; left: 50%; top: 1%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 90%; z-index: 3; }
 .toast span { display: block; background: var(--cream); color: var(--ink); padding: 4px 12px; border: 3px solid var(--wood); }
 
+/* Corvus: posado sobre la colcha, siempre en el mismo sitio */
+.corvus { position: absolute; pointer-events: none; transition: filter 0.2s; }
+.corvus::before { content: ''; position: absolute; left: 14%; bottom: 1%; width: 48%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(6 2 12 / 0.85) 40%, transparent); }
+.corvus-body { position: absolute; inset: 0; background-repeat: no-repeat; transform-origin: 40% 100%; animation: corvus-breathe 5.5s ease-in-out infinite; }
+@keyframes corvus-breathe { 50% { transform: scaleY(1.018); } }
+.stage:has(.hotspot-corvus:is(:hover, :focus-visible)) .scene .corvus, .hotspot-corvus:is(:hover, :focus-visible) .crop .corvus { filter: drop-shadow(0 0 3px rgb(242 180 90 / 0.95)) drop-shadow(0 0 9px rgb(242 150 60 / 0.55)); }
+.hotspot-corvus .label { top: auto; bottom: calc(100% + 6px); }
+
 /* Paneles */
 .panel { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 4px solid var(--wood); background: var(--night); color: var(--cream); box-shadow: 8px 8px 0 var(--ink); }
 .panel::backdrop { background: rgb(15 8 20 / 0.75); }
@@ -157,6 +165,7 @@ a { color: var(--amber); }
   .play-heading h2 { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--muted); font: 700 0.78rem var(--pixel); letter-spacing: 0.12em; text-transform: uppercase; }
   .play-heading h2::before, .play-heading h2::after { content: ''; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, rgb(138 86 56 / 0.75) 0 6px, transparent 6px 12px); }
   .play-heading p { margin: 4px 0 0; color: rgb(213 191 220 / 0.7); font-size: 0.75rem; }
+  .hotspot-corvus { grid-column: 1 / -1; }
   .hotspot-lamp, .hotspot-mug, .hotspot-headphones { grid-column: span 2; align-items: center; gap: 6px; min-height: 88px; padding: 10px 4px 8px; border: 2px dashed rgb(138 86 56 / 0.8); border-radius: 12px; background: rgb(27 18 32 / 0.55); box-shadow: none; color: var(--muted); }
   .hotspot-lamp .label, .hotspot-mug .label, .hotspot-headphones .label { display: none; }
   .chip-icon, .hotspot-headphones .sound-badge.on-chip { position: static; display: grid; place-items: center; width: 40px; height: 40px; transform: none; color: var(--cream); background: rgb(11 8 16 / 0.7); border: 2px solid rgb(246 227 193 / 0.35); border-radius: 50%; box-shadow: none; }

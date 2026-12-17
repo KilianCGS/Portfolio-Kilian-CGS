@@ -2,10 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import type { Section } from '../content/types';
 import { useContent } from '../i18n';
 import { useMusic } from '../music';
+import { CorvusSprite, useCorvusFrame } from './Corvus';
 import { Icon, MusicPlayer } from './MusicPlayer';
 import { SoundBadge, useSoundCaption } from './SoundBadge';
 import { navigate } from '../router';
-import { image, labelSide, monitorPortrait, objects, screen, soundBadgeCenter, sprites, type ObjectId, type Rect } from '../scene';
+import { corvus, image, labelSide, monitorPortrait, objects, screen, soundBadgeCenter, sprites, type ObjectId, type Rect } from '../scene';
 
 type Rects = [number, number, number, number][];
 // Iconos de píxeles de los tres botones pequeños de la composición móvil.
@@ -50,9 +51,9 @@ const overlays: Partial<Record<ObjectId, { src: string; area: Rect; skew?: [numb
   monitorRight: screen,
 };
 
-function Crop({ id, children }: { id: ObjectId; children?: ReactNode }) {
-  const [x, y, width, height] = objects[id].crop;
-  const overlay = overlays[id];
+function Crop({ id, rect, children }: { id?: ObjectId; rect?: Rect; children?: ReactNode }) {
+  const [x, y, width, height] = rect ?? objects[id!].crop;
+  const overlay = id ? overlays[id] : undefined;
   return (
     <span
       className="crop"
@@ -132,6 +133,11 @@ export function Room() {
   }, [content]);
 
   const [lightOn, setLightOn] = useState(true);
+  // Corvus inclina la cabeza cuando el ratón o el foco están sobre él.
+  const [attentive, setAttentive] = useState(false);
+  const corvusFrame = useCorvusFrame(attentive);
+  const [cx, cy, cw, ch] = corvus.area;
+  const [kx, ky, kw, kh] = corvus.crop;
   // Cada número nuevo reinicia el aviso de la taza.
   const [reaction, setReaction] = useState(0);
   const { extras } = content;
@@ -173,6 +179,10 @@ export function Room() {
           <img className="room-image" src={image.src} width={image.width} height={image.height} alt="" />
           <img className="screen" src={screen.src} style={{ ...place(screen.area), transform: `matrix(1, ${screen.skew[0]}, ${screen.skew[1]}, 1, 0, 0)` }} alt="" />
           <img className="monitor-portrait" src={monitorPortrait.src} style={place(monitorPortrait.area)} alt="" />
+          <CorvusSprite
+            frame={corvusFrame}
+            style={{ left: percent(cx, image.width), top: percent(cy, image.height), width: percent(cw, image.width), height: percent(ch, image.height) }}
+          />
           <div className="effects" aria-hidden="true">
             <span className="darkness" />
             {sprites.map(({ id, area, frames, seconds }) => (
@@ -225,6 +235,31 @@ export function Room() {
           <span className="label">
             <span className="visually-hidden">{extras.figureHint}: </span>
             {content.nav.contacto}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="hotspot extra hotspot-corvus"
+          data-section="cuervo"
+          data-label="top"
+          style={place([cx - 6, cy - 4, cw + 12, ch + 8])}
+          aria-haspopup="dialog"
+          onClick={() => navigate('/cuervo')}
+          onPointerEnter={() => setAttentive(true)}
+          onPointerLeave={() => setAttentive(false)}
+          onFocus={() => setAttentive(true)}
+          onBlur={() => setAttentive(false)}
+        >
+          <Crop rect={corvus.crop}>
+            <CorvusSprite
+              frame={corvusFrame}
+              style={{ left: `${((cx - kx) / kw) * 100}%`, top: `${((cy - ky) / kh) * 100}%`, width: `${(cw / kw) * 100}%`, height: `${(ch / kh) * 100}%` }}
+            />
+          </Crop>
+          <span className="label">
+            <span className="visually-hidden">{content.raven.hint}: </span>
+            {content.raven.label}
           </span>
         </button>
 

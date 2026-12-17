@@ -52,6 +52,19 @@ const areaOverride: Partial<Record<ObjectId, Rect>> = {
   headphones: [soundBadgeCenter[0] - 52, soundBadgeCenter[1] - 46, 104, 92],
 };
 
+/**
+ * Corvus, el cuervo mensajero del médico de la peste, posado sobre la colcha de la cama (scripts/corvus.py).
+ * `area` es el fotograma (las patas quedan en su borde inferior); `crop` es el recorte de su tarjeta móvil (16:9).
+ * Fotograma = inclinación de cabeza * 3 + estado del ojo (0 abierto, 1 medio, 2 cerrado).
+ */
+export const corvus = {
+  src: '/images/sprites/corvus.png',
+  frames: 12,
+  tilts: [-4, 0, 4, 8],
+  area: [298, 514, 130, 134] as Rect,
+  crop: [185, 484, 380, 214] as Rect,
+};
+
 export const objects = Object.fromEntries(
   (Object.keys(shapes) as ObjectId[]).map((id) => [id, { area: areaOverride[id] ?? (shapes[id].box as Rect), glow: shapes[id].glow as Rect, crop: crops[id] }]),
 ) as Record<ObjectId, { area: Rect; glow: Rect; crop: Rect }>;
