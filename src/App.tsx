@@ -6,6 +6,7 @@ import { sections } from './content';
 import type { Section } from './content/types';
 import { ProjectDetail, ProjectList } from './panels/Projects';
 import { Cv } from './panels/Cv';
+import { RavenChat } from './panels/RavenChat';
 import { About, Contact, Timeline } from './panels/Sections';
 import { useContent } from './i18n';
 import { usePath } from './router';
@@ -25,11 +26,14 @@ export function App() {
   const section = sections.find((item) => item === first);
 
   const project = section === 'proyectos' && slug ? content.projects.find((item) => item.slug === slug) : undefined;
-  const title = project?.name ?? (section ? content.nav[section] : '');
+  // El cuervo tiene su propia ruta, pero no forma parte de la navegación principal.
+  const raven = first === 'cuervo';
+  const panelId = section ?? (raven ? 'cuervo' : undefined);
+  const title = raven ? content.raven.name : (project?.name ?? (section ? content.nav[section] : ''));
 
   // Recuerda desde dónde se abrió el panel para devolver allí el foco al cerrarlo.
   const opener = useRef<HTMLElement | null>(null);
-  const lastSection = useRef<Section | undefined>(undefined);
+  const lastSection = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     const track = (event: FocusEvent) => {
@@ -45,24 +49,26 @@ export function App() {
   }, [title, content]);
 
   useEffect(() => {
-    if (!section && lastSection.current) {
+    if (!panelId && lastSection.current) {
       const fallback = document.querySelector<HTMLElement>(`[data-section="${lastSection.current}"]`);
       const usable = opener.current?.isConnected && opener.current.getClientRects().length > 0;
       (usable ? opener.current : fallback)?.focus();
     }
-    lastSection.current = section;
-  }, [section]);
+    lastSection.current = panelId;
+  }, [panelId]);
 
   return (
     <>
       <TopBar current={first} />
       <Room />
-      {section && (
-        <Panel title={title} view={path} variant={section}>
-          {section === 'proyectos' && slug ? (
+      {panelId && (
+        <Panel title={title} view={path} variant={panelId}>
+          {raven ? (
+            <RavenChat />
+          ) : section === 'proyectos' && slug ? (
             project ? <ProjectDetail project={project} /> : <p>{content.ui.notFound}</p>
           ) : (
-            panels[section]
+            section && panels[section]
           )}
         </Panel>
       )}
