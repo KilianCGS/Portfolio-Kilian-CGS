@@ -1,9 +1,38 @@
 /** Adornos del chat de Corvus: todo decorativo (aria-hidden) salvo el avatar, que va con texto alternativo vacío. */
 
+/** Hojas de pluma que rodean el avatar por abajo y por los lados (solo escritorio). */
+const wreath = Array.from({ length: 9 }, (_, index) => {
+  const angle = 100 + index * 13; // grados, desde abajo hacia arriba por el lado izquierdo
+  const radius = 60;
+  const x = 70 + radius * Math.cos((angle * Math.PI) / 180);
+  const y = 70 + radius * Math.sin((angle * Math.PI) / 180);
+  return { x, y, turn: angle + 90 + 18, size: 10.5 - index * 0.55 };
+});
+
+function Wreath() {
+  return (
+    <svg className="avatar-wreath" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+      {[false, true].map((mirror) => (
+        <g key={String(mirror)} transform={mirror ? 'translate(140 0) scale(-1 1)' : undefined}>
+          {wreath.map(({ x, y, turn, size }, index) => (
+            <g key={index} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(0)})`}>
+              <ellipse rx={size * 0.42} ry={size} fill={index % 2 ? '#6a4aa6' : '#7d5cc0'} stroke="#cdbcf0" strokeWidth=".6" opacity=".95" />
+              <path d={`M0 ${-size} V${size}`} stroke="#1a1426" strokeWidth=".7" opacity=".6" />
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function RavenAvatar() {
   return (
-    <span className="raven-avatar" aria-hidden="true">
-      <img src="/images/corvus-avatar.png" alt="" width={84} height={84} />
+    <span className="raven-avatar-wrap" aria-hidden="true">
+      <Wreath />
+      <span className="raven-avatar">
+        <img src="/images/corvus-avatar.png" alt="" width={104} height={104} />
+      </span>
     </span>
   );
 }
