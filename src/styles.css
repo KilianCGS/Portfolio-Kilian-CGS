@@ -78,8 +78,8 @@ a { color: var(--amber); }
 .toast span { display: block; background: var(--cream); color: var(--ink); padding: 4px 12px; border: 3px solid var(--wood); }
 
 /* Corvus: posado sobre la colcha, siempre en el mismo sitio */
-.corvus { position: absolute; pointer-events: none; transition: filter 0.2s; }
-.corvus::before { content: ''; position: absolute; left: 14%; bottom: 1%; width: 48%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(6 2 12 / 0.85) 40%, transparent); }
+.corvus { position: absolute; pointer-events: none; transition: filter 0.2s; filter: drop-shadow(0 0 2px rgb(242 180 90 / 0.75)) drop-shadow(0 0 9px rgb(190 140 255 / 0.6)); }
+.corvus::before { content: ''; position: absolute; left: 40%; bottom: 1%; width: 48%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(6 2 12 / 0.85) 40%, transparent); }
 .corvus-body { position: absolute; inset: 0; background-repeat: no-repeat; transform-origin: 40% 100%; animation: corvus-breathe 5.5s ease-in-out infinite; }
 @keyframes corvus-breathe { 50% { transform: scaleY(1.018); } }
 .stage:has(.hotspot-corvus:is(:hover, :focus-visible)) .scene .corvus, .hotspot-corvus:is(:hover, :focus-visible) .crop .corvus { filter: drop-shadow(0 0 3px rgb(242 180 90 / 0.95)) drop-shadow(0 0 9px rgb(242 150 60 / 0.55)); }

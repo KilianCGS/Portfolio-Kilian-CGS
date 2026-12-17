@@ -61,8 +61,8 @@ export const corvus = {
   src: '/images/sprites/corvus.png',
   frames: 12,
   tilts: [-4, 0, 4, 8],
-  area: [298, 514, 130, 134] as Rect,
-  crop: [185, 484, 380, 214] as Rect,
+  area: [170, 496, 130, 134] as Rect,
+  crop: [45, 470, 380, 214] as Rect,
 };
 
 export const objects = Object.fromEntries(

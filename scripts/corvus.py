@@ -6,6 +6,7 @@ No modifica el original ni lo copia al proyecto. Escribe public/images/sprites/c
 Corvus no se mueve de su sitio: solo hay pequeñas inclinaciones de cabeza y parpadeos. A partir de la pose posada
 se derivan 4 inclinaciones de la cabeza (giro alrededor del cuello) x 3 estados del ojo (abierto, medio, cerrado).
 Fotograma = inclinación * 3 + ojo. El plumaje "respira" con una animación CSS, sin fotogramas.
+Corvus mira hacia la derecha (hacia el escritorio): todos los fotogramas se espejan igual.
 Mantiene el diseño: ojos ámbar, collar con ancla. Todos los fotogramas comparten tamaño y punto de apoyo de las patas.
 """
 import sys
@@ -103,7 +104,7 @@ def main(source: str) -> None:
     for degrees in TILTS:
         for state in range(3):
             frame = tilted(canvas, state, degrees).crop(box).resize((WIDTH, height), Image.LANCZOS)
-            frames.append(frame)
+            frames.append(frame.transpose(Image.FLIP_LEFT_RIGHT))  # mira hacia el escritorio
     sheet = Image.new('RGBA', (WIDTH * len(frames), height), (0, 0, 0, 0))
     for index, frame in enumerate(frames):
         sheet.paste(frame, (index * WIDTH, 0))
