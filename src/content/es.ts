@@ -208,6 +208,7 @@ export const es: Content = {
   },
   raven: {
     name: 'Corvus',
+    subtitle: 'Asistente del portfolio',
     label: 'Hablar con Corvus',
     hint: 'Corvus, el cuervo mensajero del médico de la peste, abre el chat',
     greeting: 'Craa… Soy Corvus, el cuervo de Kilian. ¿Qué quieres saber sobre su trabajo?',

@@ -3,7 +3,24 @@ import { useContent } from '../i18n';
 import { closeToRoom } from '../router';
 import { LanguageSwitch } from './LanguageSwitch';
 
-export function Panel({ title, view, variant, children }: { title: string; view: string; variant: string; children: ReactNode }) {
+export function Panel({
+  title,
+  view,
+  variant,
+  children,
+  avatar,
+  subtitle,
+  decor,
+}: {
+  title: string;
+  view: string;
+  variant: string;
+  children: ReactNode;
+  /** Opcionales: avatar, subtítulo y adornos de la cabecera (los usa el chat de Corvus). */
+  avatar?: ReactNode;
+  subtitle?: string;
+  decor?: ReactNode;
+}) {
   const content = useContent();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -39,10 +56,21 @@ export function Panel({ title, view, variant, children }: { title: string; view:
       }}
     >
       <div className="panel-frame">
+        {decor}
         <header className="panel-head">
-          <h2 id="panel-title" ref={heading} tabIndex={-1}>
-            {title}
-          </h2>
+          {avatar}
+          {subtitle ? (
+            <div className="panel-titles">
+              <h2 id="panel-title" ref={heading} tabIndex={-1}>
+                {title}
+              </h2>
+              <p className="panel-subtitle">{subtitle}</p>
+            </div>
+          ) : (
+            <h2 id="panel-title" ref={heading} tabIndex={-1}>
+              {title}
+            </h2>
+          )}
           <LanguageSwitch />
           <button type="button" className="close" onClick={closeToRoom}>
             <span aria-hidden="true">✕</span>

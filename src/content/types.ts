@@ -94,6 +94,7 @@ export interface Content {
   };
   raven: {
     name: string;
+    subtitle: string;
     /** Etiqueta del cuervo en la habitación. */
     label: string;
     hint: string;

@@ -208,6 +208,7 @@ export const en: Content = {
   },
   raven: {
     name: 'Corvus',
+    subtitle: 'Portfolio assistant',
     label: 'Talk to Corvus',
     hint: "Corvus, the plague doctor's messenger raven, opens the chat",
     greeting: "Caw… I'm Corvus, Kilian's raven. What would you like to know about his work?",

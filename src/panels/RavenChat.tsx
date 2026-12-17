@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from '../components/Link';
+import { FeatherIcon, InfoIcon, SendIcon } from '../components/RavenDecor';
 import { sections } from '../content';
 import { useContent } from '../i18n';
 import { MAX_QUESTION, useRaven } from '../raven';
@@ -26,7 +27,10 @@ export function RavenChat() {
 
   return (
     <div className="raven-chat">
-      <p className="raven-notice">{raven.notice}</p>
+      <p className="raven-notice">
+        <InfoIcon />
+        {raven.notice}
+      </p>
       <div className="raven-log" ref={log} role="log" aria-live="polite" aria-label={raven.historyLabel} tabIndex={0}>
         <p className="bubble from-raven">
           <strong>{raven.name}</strong>
@@ -64,7 +68,7 @@ export function RavenChat() {
       </div>
 
       <div className="suggestions">
-        <p>{raven.suggestionsTitle}</p>
+        <p className="suggestions-title">{raven.suggestionsTitle}</p>
         <ul>
           {raven.suggestions.map((question) => (
             <li key={question}>
@@ -72,6 +76,7 @@ export function RavenChat() {
                   ask(question);
                   input.current?.focus(); // el botón se desactiva mientras Corvus responde
                 }}>
+                <FeatherIcon />
                 {question}
               </button>
             </li>
@@ -93,6 +98,7 @@ export function RavenChat() {
           onChange={(event) => setDraft(event.target.value)}
         />
         <button type="submit" className="button primary" disabled={pending || !draft.trim()}>
+          <SendIcon />
           {raven.send}
         </button>
       </form>

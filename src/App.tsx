@@ -6,6 +6,7 @@ import { sections } from './content';
 import type { Section } from './content/types';
 import { ProjectDetail, ProjectList } from './panels/Projects';
 import { Cv } from './panels/Cv';
+import { RavenFrame, RavenAvatar } from './components/RavenDecor';
 import { RavenChat } from './panels/RavenChat';
 import { About, Contact, Timeline } from './panels/Sections';
 import { useContent } from './i18n';
@@ -62,7 +63,12 @@ export function App() {
       <TopBar current={first} />
       <Room />
       {panelId && (
-        <Panel title={title} view={path} variant={panelId}>
+        <Panel
+          title={title}
+          view={path}
+          variant={panelId}
+          {...(raven ? { avatar: <RavenAvatar />, subtitle: content.raven.subtitle, decor: <RavenFrame /> } : {})}
+        >
           {raven ? (
             <RavenChat />
           ) : section === 'proyectos' && slug ? (

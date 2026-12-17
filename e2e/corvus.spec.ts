@@ -127,6 +127,52 @@ test.describe('Chat de Corvus', () => {
   });
 });
 
+test.describe('Diseño del chat', () => {
+  test('cabecera con avatar, subtítulo, idioma y cierre visibles', async ({ page }) => {
+    await page.goto('/cuervo');
+    const dialog = page.getByRole('dialog', { name: 'Corvus' });
+    await expect(dialog.locator('.raven-avatar img')).toHaveJSProperty('complete', true);
+    await expect(dialog.getByText('Asistente del portfolio')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Español' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Cerrar' })).toBeVisible();
+    await expect(dialog.locator('.raven-feather')).toHaveCount(2);
+  });
+
+  test('el teclado recorre idioma, cierre, preguntas sugeridas, campo y envío', async ({ page }) => {
+    await page.goto('/cuervo');
+    const order: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab');
+      order.push(await page.evaluate(() => document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent?.replace('✕', '').trim() || document.activeElement?.tagName || ''));
+    }
+    const at = (name: string) => order.indexOf(name);
+    expect(at('Español')).toBeGreaterThanOrEqual(0);
+    expect(at('English')).toBe(at('Español') + 1);
+    expect(at('Cerrar')).toBe(at('English') + 1);
+    expect(at('¿Quién es Kilian?')).toBeGreaterThan(at('Cerrar'));
+    expect(order.some((name) => name === 'INPUT' || name === 'Tu pregunta para Corvus' || name === '')).toBe(true);
+  });
+
+  test('móvil: sin desbordes horizontales y con el campo de escritura a la vista', async ({ browser }) => {
+    for (const width of [320, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true });
+      const page = await context.newPage();
+      await page.addInitScript(() => localStorage.setItem('portfolio-lang', 'es'));
+      await page.goto('/cuervo');
+      const dialog = page.getByRole('dialog', { name: 'Corvus' });
+      const box = (await dialog.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+      expect(await page.locator('.panel-body').evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+      const input = (await page.getByLabel('Tu pregunta para Corvus').boundingBox())!;
+      expect(input.y + input.height).toBeLessThanOrEqual(640);
+      await expect(dialog.getByRole('button', { name: 'Cerrar' })).toBeVisible();
+      await context.close();
+    }
+  });
+});
+
 test.describe('Corvus en móvil', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
