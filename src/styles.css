@@ -248,6 +248,8 @@ a { color: var(--amber); }
 .sources { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .sources a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid #8f78c4; border-radius: 6px; background: rgb(143 120 196 / 0.14); text-decoration: none; }
 .sources a:hover { background: #8f62d8; color: #fff; }
+.answer-bullets { margin: 0 0 8px; padding-left: 20px; }
+.answer-bullets li { margin: 2px 0; }
 .thinking { font-style: italic; color: #d9ccf5; }
 .thinking strong { font-style: normal; }
 .suggestions-title { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; color: #d9ccf5; font-size: 1rem; }

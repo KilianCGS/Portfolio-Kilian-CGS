@@ -108,7 +108,6 @@ export interface Content {
     thinking: string;
     you: string;
     sourcesTitle: string;
-    provisional: string;
     historyLabel: string;
   };
   play: { title: string; subtitle: string; light: string; coffee: string; sound: string };

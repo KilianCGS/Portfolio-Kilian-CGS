@@ -1,7 +1,8 @@
+import { matchQuestion, type Intent } from './knowledge';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-/** Mensajes de la sesión. Los de Corvus guardan solo su tipo: el texto sale del idioma activo. */
-export type RavenMessage = { id: number; role: 'user'; text: string } | { id: number; role: 'raven'; kind: 'provisional' };
+/** Mensajes de la sesión. Los de Corvus guardan lo que entendió: el texto se compone con el idioma activo. */
+export type RavenMessage = { id: number; role: 'user'; text: string } | { id: number; role: 'raven'; intent: Intent };
 
 interface RavenState {
   messages: RavenMessage[];
@@ -12,8 +13,8 @@ interface RavenState {
 const RavenContext = createContext<RavenState | null>(null);
 
 export const MAX_QUESTION = 300;
-/** Pausa de la respuesta de prueba, para que se vea el estado «en curso». */
-const PROVISIONAL_DELAY = 900;
+/** Pausa breve antes de contestar, para que se vea el estado «en curso». */
+const ANSWER_DELAY = 450;
 
 /** Historial temporal de la sesión: vive mientras la página esté abierta y no se guarda en ningún sitio. */
 export function RavenProvider({ children }: { children: ReactNode }) {
@@ -31,12 +32,13 @@ export function RavenProvider({ children }: { children: ReactNode }) {
     busy.current = true;
     setMessages((list) => [...list, { id: ++counter.current, role: 'user', text }]);
     setPending(true);
-    // Fase 1: respuesta provisional. La de verdad llegará en las fases 2 y 3.
+    // Fase 2: respuestas deterministas con los datos del portfolio, sin ninguna llamada a una IA.
+    const intent = matchQuestion(text);
     timer.current = window.setTimeout(() => {
-      setMessages((list) => [...list, { id: ++counter.current, role: 'raven', kind: 'provisional' }]);
+      setMessages((list) => [...list, { id: ++counter.current, role: 'raven', intent }]);
       setPending(false);
       busy.current = false;
-    }, PROVISIONAL_DELAY);
+    }, ANSWER_DELAY);
   }, []);
 
   const value = useMemo(() => ({ messages, pending, ask }), [messages, pending, ask]);

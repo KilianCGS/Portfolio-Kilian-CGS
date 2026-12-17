@@ -1,20 +1,61 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from '../components/Link';
 import { FeatherIcon, InfoIcon, SendIcon } from '../components/RavenDecor';
-import { sections } from '../content';
-import { useContent } from '../i18n';
+import { useLanguage } from '../i18n';
+import { buildAnswer, type Intent } from '../knowledge';
 import { MAX_QUESTION, useRaven } from '../raven';
 
+function RavenAnswer({ intent }: { intent: Intent }) {
+  const { content, lang } = useLanguage();
+  const { raven } = content;
+  const answer = buildAnswer(intent, content, lang);
+  return (
+    <div className="bubble from-raven">
+      <strong>{raven.name}</strong>
+      {answer.paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+      {answer.bullets && (
+        <ul className="answer-bullets">
+          {answer.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      )}
+      {answer.footnotes?.map((note) => (
+        <p key={note}>{note}</p>
+      ))}
+      {answer.sources.length > 0 && (
+        <>
+          <p className="sources-title">{raven.sourcesTitle}</p>
+          <ul className="sources">
+            {answer.sources.map((source) => (
+              <li key={source.id}>
+                <Link to={source.to}>{source.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function RavenChat() {
-  const { raven, nav } = useContent();
+  const { content } = useLanguage();
+  const { raven } = content;
   const { messages, pending, ask } = useRaven();
   const [draft, setDraft] = useState('');
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  // Lleva la conversación al último mensaje.
+  // Lleva la conversación al último mensaje; si es más largo que la ventana, se empieza a leer por arriba.
   useEffect(() => {
-    log.current?.scrollTo({ top: log.current.scrollHeight });
+    const element = log.current;
+    const last = element?.lastElementChild as HTMLElement | null;
+    if (!element || !last) return;
+    const top = last.offsetHeight > element.clientHeight ? last.offsetTop - element.offsetTop - 4 : element.scrollHeight;
+    element.scrollTo({ top });
   }, [messages, pending]);
 
   const submit = (event: FormEvent) => {
@@ -43,20 +84,7 @@ export function RavenChat() {
               {message.text}
             </p>
           ) : (
-            <div key={message.id} className="bubble from-raven">
-              <strong>{raven.name}</strong>
-              <p>{raven.provisional}</p>
-              <p className="sources-title">{raven.sourcesTitle}</p>
-              <ul className="sources">
-                {sections
-                  .filter((section) => section !== 'cv')
-                  .map((section) => (
-                    <li key={section}>
-                      <Link to={`/${section}`}>{nav[section]}</Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+            <RavenAnswer key={message.id} intent={message.intent} />
           ),
         )}
         {pending && (
